@@ -44,6 +44,17 @@ The set-piece section itself is a sampling rather than a claim to enumerate ever
 
 The source PDF lives in [`docs/reference/`](./docs/reference/) alongside the Oppenheimer screenplay. Keep the mapping document pointed at the exact revision date because the catalogue is continually revised.
 
+## Oppenheimer plot map
+
+The Oppenheimer viewer is a git-style visualization of the film's non-linear narrative structure, built with [@gitgraph/react](https://gitgraphjs.com/).
+
+The screenplay interleaves two framing timelines—colour (the 1954 AEC security hearing, codenamed "fission") and black-and-white (the 1959 Senate confirmation hearing, codenamed "fusion")—with flashbacks that branch off and merge back. The graph maps this structure:
+
+- **Fission family** (warm amber): the colour timeline and its flashback branches (Cambridge, Europe, Berkeley)
+- **Fusion family** (cool steel): the B&W timeline and its flashback branch (IAS)
+
+Commits represent scenes in screenplay order; merges show where flashbacks return to their framing hearing. The source screenplay PDF lives in [`docs/reference/`](./docs/reference/).
+
 ## License
 
 Licensed under CC BY-NC 4.0 — see [LICENSE](./LICENSE).
