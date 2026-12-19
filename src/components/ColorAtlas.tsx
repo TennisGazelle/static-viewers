@@ -14,6 +14,7 @@ type Space = 'rgb' | 'hsl' | 'xyz' | 'lab' | 'lch' | 'oklab' | 'oklch'
 type Point3 = [number, number, number]
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+const clampPoint = (p: number[]): Point3 => p.map((v) => clamp(v)) as Point3
 
 function rgbToHsl([r8, g8, b8]: Point3): Point3 {
   const r = r8 / 255, g = g8 / 255, b = b8 / 255
@@ -58,14 +59,14 @@ function rgbToOklab([r8, g8, b8]: Point3): Point3 {
 function coordinates(color: NamedColor, space: Space): Point3 {
   if (space === 'rgb') return color.rgb.map((v) => v / 255) as Point3
   if (space === 'hsl') return rgbToHsl(color.rgb)
-  const xyz=rgbToXyz(color.rgb).map(clamp) as Point3
+  const xyz=clampPoint(rgbToXyz(color.rgb))
   if (space === 'xyz') return xyz
-  const lab=xyzToLab(xyz).map(clamp) as Point3
+  const lab=clampPoint(xyzToLab(xyz))
   if (space === 'lab') return lab
-  if (space === 'lch') return labToLch(lab).map(clamp) as Point3
-  const ok=rgbToOklab(color.rgb).map(clamp) as Point3
+  if (space === 'lch') return clampPoint(labToLch(lab))
+  const ok=clampPoint(rgbToOklab(color.rgb))
   if (space === 'oklab') return ok
-  return labToLch(ok).map(clamp) as Point3
+  return clampPoint(labToLch(ok))
 }
 
 function ColorAtlas() {
