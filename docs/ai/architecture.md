@@ -25,6 +25,8 @@
 
 Routes are `<Route path=".." element={<Page />} />` entries in `src/App.tsx`, rendered inside the `<BrowserRouter>` from `src/main.tsx`. To add a page: create `src/pages/<Name>.tsx`, add its `<Route>`, and link it from `Home.tsx`.
 
+GitHub Pages has no server-side SPA fallback, so `deploy.yml` copies `dist/index.html` to `dist/404.html` after the build. Without this, direct links such as `/static-viewers/color-atlas` return 404.
+
 ## Theme
 
 The site uses one black-and-gold theme family with explicit light and dark modes. `App.tsx` owns the mode so the toggle remains available across routes; `src/theme.ts` initializes it from local storage or the operating-system preference and applies `data-theme` to the root element. Shared semantic CSS tokens in `src/index.css` style the home page and both viewer shells. Viewer-specific colors are reserved for data categories and timeline branches, where color carries meaning.
