@@ -57,3 +57,7 @@ D3 receives clones because simulations mutate nodes and replace string link endp
 - The SVG has an accessible summary; each node has an `aria-label` and native title.
 - Legend controls use `aria-pressed`, and at least one visual type always remains enabled.
 - Hover is an enhancement: search, keyboard focus, type toggles, and the complete tables expose the same information without precise pointer movement.
+
+## Spin ice
+
+`SpinIce.tsx` generates a finite corner-sharing tetrahedral lattice and renders it on a projected canvas. Shared magnetic moments are stored once, and tetrahedron charges are derived from their current directions. Boundary moments show only the tetrahedron inside the displayed cluster. The page supports pointer orbit, keyboard panning, selection by pointer or list, spin flips and resets. This is an illustrative model rather than a thermodynamic simulation.
