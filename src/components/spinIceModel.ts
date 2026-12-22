@@ -1,0 +1,65 @@
+export type V = [number, number, number]
+export type Cell = { p: V; spins: number[]; a: boolean }
+export type Spin = { p: V; axis: V; cells: number[]; sign: number; initial: number }
+const dirs: V[] = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]
+const key = (p: V) => p.join(',')
+export function lattice(n: number) {
+  const cells: Cell[] = [], spins: Spin[] = [], byPosition = new Map<string,number>()
+  // The centres form the diamond lattice; their shared corners form the pyrochlore lattice.
+  for (let x=-n; x<=n; x++) for (let y=-n; y<=n; y++) for (let z=-n; z<=n; z++) {
+    const a: V = [2*(x+y),2*(y+z),2*(x+z)]
+    for (const [p,up] of [[a,true], [[a[0]+1,a[1]+1,a[2]+1],false]] as [V,boolean][]) {
+      if (p.some(v=>Math.abs(v)>n*3)) continue
+      cells.push({p,spins:[],a:up})
+    }
+  }
+  cells.forEach((cell,ci)=>dirs.forEach((d,di)=>{
+    const axis = d, p: V = [cell.p[0]+(cell.a?d[0]:-d[0])/2,cell.p[1]+(cell.a?d[1]:-d[1])/2,cell.p[2]+(cell.a?d[2]:-d[2])/2]
+    const k=key(p); let si=byPosition.get(k)
+    if (si===undefined) { si=spins.length; byPosition.set(k,si); const sign=di<2?1:-1; spins.push({p,axis,cells:[],sign,initial:sign}) }
+    spins[si].cells.push(ci); cell.spins.push(si)
+  }))
+  return {cells,spins}
+}
+
+export type Model = ReturnType<typeof lattice>
+export type Pattern = 'balanced' | 'pair' | 'separated' | 'two-pairs' | 'random'
+export function charge(model: Model, index: number): number {
+ const cell=model.cells[index]
+ return cell.spins.reduce((total,i)=>total+model.spins[i].sign*(cell.a?1:-1),0)/2
+}
+export function flipSpin(model: Model, id: number): Model {
+ return {...model,spins:model.spins.map((s,i)=>i===id?{...s,sign:-s.sign}:s)}
+}
+export function loadPattern(size: number, pattern: Pattern, random: ()=>number = Math.random): Model {
+ let model=lattice(size)
+ if(pattern==='balanced')return model
+ if(pattern==='random')return {...model,spins:model.spins.map(s=>({...s,sign:random()<.5?-1:1}))}
+ const interior=model.spins.map((spin,id)=>({spin,id})).filter(({spin})=>spin.cells.length===2)
+  .sort((a,b)=>Math.hypot(...a.spin.p)-Math.hypot(...b.spin.p))
+ if(!interior.length)return model
+ const first=interior[0]
+ model=flipSpin(model,first.id)
+ if(pattern==='pair')return model
+ if(pattern==='separated'){
+  // Extend the flipped-spin path while preserving exactly one positive and one negative defect.
+  const candidate=interior.find(({id,spin})=>id!==first.id && spin.cells.some(i=>first.spin.cells.includes(i)) && (()=>{
+   const trial=flipSpin(model,id), charges=trial.cells.map((_,i)=>charge(trial,i)).filter(Boolean)
+   return charges.length===2 && charges.includes(1) && charges.includes(-1) && !spin.cells.every(i=>first.spin.cells.includes(i))
+  })())
+  return candidate?flipSpin(model,candidate.id):model
+ }
+ const second=interior.slice().reverse().find(({spin})=>spin.cells.every(i=>!first.spin.cells.includes(i)))
+ return second?flipSpin(model,second.id):model
+}
+// One asynchronous Metropolis attempt using E = sum(q²); boundary spins stay fixed.
+export function evolve(model: Model, temperature: number, choose: number, accept: number): Model {
+ const candidates=model.spins.map((s,i)=>s.cells.length===2?i:-1).filter(i=>i>=0)
+ if(!candidates.length)return model
+ const id=candidates[Math.min(candidates.length-1,Math.floor(choose*candidates.length))]
+ const cells=model.spins[id].cells
+ const before=cells.reduce((sum,i)=>sum+charge(model,i)**2,0)
+ const next=flipSpin(model,id)
+ const delta=cells.reduce((sum,i)=>sum+charge(next,i)**2,0)-before
+ return delta<=0 || (temperature>0 && accept<Math.exp(-delta/temperature))?next:model
+}

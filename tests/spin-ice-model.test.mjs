@@ -1,0 +1,27 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { lattice, loadPattern, charge, flipSpin, evolve } from '../src/components/spinIceModel.ts'
+
+for (const size of [1, 2]) {
+  test(`spin ice presets and conservation, size ${size}`, () => {
+    for (const [pattern, expected] of [['balanced', 0], ['pair', 2], ['separated', 2], ['two-pairs', 4]]) {
+      const model = loadPattern(size, pattern)
+      const charges = model.cells.map((_, i) => charge(model, i))
+      assert.equal(charges.filter(Boolean).length, expected)
+      assert.equal(charges.reduce((a, b) => a + b, 0), 0)
+    }
+    const pair = loadPattern(size, 'pair')
+    const separated = loadPattern(size, 'separated')
+    assert.notDeepEqual(pair.spins.map(s => s.sign), separated.spins.map(s => s.sign))
+    const balanced = lattice(size)
+    const shared = balanced.spins.findIndex(s => s.cells.length === 2)
+    const once = flipSpin(balanced, shared)
+    assert.deepEqual(flipSpin(once, shared).spins, balanced.spins)
+    const boundary = balanced.spins.findIndex(s => s.cells.length === 1)
+    assert.notEqual(charge(flipSpin(balanced, boundary), balanced.spins[boundary].cells[0]), 0)
+    assert.equal(evolve(balanced, 0, 0.5, 0.9), balanced)
+    assert.notEqual(evolve(balanced, 100, 0.5, 0), balanced)
+    const random = loadPattern(size, 'random', () => 0.25)
+    assert.ok(random.spins.every(s => s.sign === -1))
+  })
+}
