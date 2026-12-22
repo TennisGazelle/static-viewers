@@ -10,7 +10,7 @@
 | [`src/App.tsx`](../../src/App.tsx) | Route table and global theme control | Adding, removing, or renaming a page's route, or changing the app shell |
 | [`src/theme.ts`](../../src/theme.ts) | Light/dark preference initialization, application, and persistence | Changing theme behavior or storage |
 | [`src/components/ThemeToggle.tsx`](../../src/components/ThemeToggle.tsx) | Persistent light/dark toggle | Changing the theme control's behavior or label |
-| [`src/pages/Home.tsx`](../../src/pages/Home.tsx) | Landing page; links to every viewer page | Adding a new viewer page (link it here too) |
+| [`src/pages/Home.tsx`](../../src/pages/Home.tsx) | Landing page; groups static viewers, live projects and public repositories, with a support link in the footer | Adding a viewer page or updating project links |
 | [`src/pages/ColorAtlasPage.tsx`](../../src/pages/ColorAtlasPage.tsx) | Named-color space viewer shell | Color Atlas layout/copy |
 | [`src/components/ColorAtlas.tsx`](../../src/components/ColorAtlas.tsx) | Color-space visualization, filtering, and inspection | Color Atlas rendering/interactions |
 | [`public/data/color-names.json`](../../public/data/color-names.json) | Provenance-tagged named color records | Adding licensed/public color-name sources; follow [`color-atlas-vision.md`](./color-atlas-vision.md) source policy |
