@@ -7,3 +7,5 @@
 .spin-patterns textarea{width:100%;box-sizing:border-box;font:inherit;padding:.6rem;border-radius:6px;resize:vertical}.spin-patterns code{overflow-wrap:anywhere}
 
 .spin-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}.spin-toolbar button{font:inherit;min-width:2.75rem;min-height:2.75rem;padding:.5rem .8rem;border-radius:6px}.spin-toolbar span{font-size:.9rem}
+
+.spin-toolbar select{font:inherit;min-height:2.75rem;padding:.4rem;border-radius:6px}
