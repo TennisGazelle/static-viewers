@@ -1,0 +1,468 @@
+{
+  "version": 2,
+  "slots": [
+    {
+      "id": 0,
+      "year": "Evening",
+      "date": "Hagrid’s hut",
+      "note": ""
+    },
+    {
+      "id": 1,
+      "year": "Evening",
+      "date": "Buckbeak",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "year": "Evening",
+      "date": "Shrieking Shack",
+      "note": ""
+    },
+    {
+      "id": 3,
+      "year": "Evening",
+      "date": "The lake",
+      "note": ""
+    },
+    {
+      "id": 4,
+      "year": "Later",
+      "date": "Hospital wing",
+      "note": ""
+    },
+    {
+      "id": 5,
+      "year": "Later",
+      "date": "Tower / escape",
+      "note": ""
+    }
+  ],
+  "characters": {
+    "harry": {
+      "label": "Harry",
+      "color": "#2459af"
+    },
+    "hermione": {
+      "label": "Hermione",
+      "color": "#bc2850"
+    },
+    "sirius": {
+      "label": "Sirius",
+      "color": "#78349b"
+    },
+    "buckbeak": {
+      "label": "Buckbeak",
+      "color": "#007d70"
+    }
+  },
+  "lanes": [
+    {
+      "id": "harry-first",
+      "label": "Harry · first pass",
+      "y": 150,
+      "character": "harry"
+    },
+    {
+      "id": "hermione-first",
+      "label": "Hermione · first pass",
+      "y": 260,
+      "character": "hermione"
+    },
+    {
+      "id": "harry-return",
+      "label": "Harry · returned",
+      "y": 370,
+      "character": "harry"
+    },
+    {
+      "id": "hermione-return",
+      "label": "Hermione · returned",
+      "y": 480,
+      "character": "hermione"
+    },
+    {
+      "id": "sirius",
+      "label": "Sirius",
+      "y": 590,
+      "character": "sirius"
+    },
+    {
+      "id": "buckbeak",
+      "label": "Buckbeak",
+      "y": 700,
+      "character": "buckbeak"
+    }
+  ],
+  "events": [
+    {
+      "id": "h-hut",
+      "slot": 0,
+      "lane": "harry-first",
+      "label": [
+        "Visits",
+        "Hagrid"
+      ],
+      "detail": "Harry, Hermione and Ron visit Hagrid before Buckbeak’s scheduled execution.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "h-shack",
+      "slot": 2,
+      "lane": "harry-first",
+      "label": [
+        "Shrieking",
+        "Shack"
+      ],
+      "detail": "In the Shrieking Shack, Harry learns the truth about Sirius and Peter Pettigrew.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "h-lake",
+      "slot": 3,
+      "lane": "harry-first",
+      "label": [
+        "Dementors",
+        "at the lake"
+      ],
+      "detail": "Dementors overwhelm Harry and Sirius. Harry sees a Patronus across the lake.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "h-hospital",
+      "slot": 4,
+      "lane": "harry-first",
+      "label": [
+        "Hospital",
+        "wing"
+      ],
+      "detail": "Harry and Hermione are in the hospital wing when Dumbledore suggests they can save more than one life.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "m-hut",
+      "slot": 0,
+      "lane": "hermione-first",
+      "label": [
+        "Visits",
+        "Hagrid"
+      ],
+      "detail": "Hermione joins Harry and Ron at Hagrid’s hut.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "m-shack",
+      "slot": 2,
+      "lane": "hermione-first",
+      "label": [
+        "Shrieking",
+        "Shack"
+      ],
+      "detail": "Hermione accompanies the group as the confrontation unfolds.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "m-hospital",
+      "slot": 4,
+      "lane": "hermione-first",
+      "label": [
+        "Time-Turner"
+      ],
+      "detail": "Hermione turns the hourglass, taking Harry and herself back approximately three hours.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "h-return",
+      "slot": 0,
+      "lane": "harry-return",
+      "label": [
+        "Harry",
+        "returns"
+      ],
+      "detail": "A later Harry arrives in the same evening and must avoid being seen by his earlier self.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "h-patronus",
+      "slot": 3,
+      "lane": "harry-return",
+      "label": [
+        "Casts the",
+        "Patronus"
+      ],
+      "detail": "Harry realizes the figure he saw was himself and drives away the Dementors.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "h-rescue",
+      "slot": 5,
+      "lane": "harry-return",
+      "label": [
+        "Sirius",
+        "escapes"
+      ],
+      "detail": "Harry and Hermione free Sirius from the tower with Buckbeak’s help.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "m-return",
+      "slot": 0,
+      "lane": "hermione-return",
+      "label": [
+        "Hermione",
+        "returns"
+      ],
+      "detail": "Hermione and Harry revisit the evening while their earlier selves are still present.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "m-free",
+      "slot": 1,
+      "lane": "hermione-return",
+      "label": [
+        "Frees",
+        "Buckbeak"
+      ],
+      "detail": "The pair free Buckbeak before the executioner reaches him.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "m-tower",
+      "slot": 5,
+      "lane": "hermione-return",
+      "label": [
+        "Tower",
+        "rescue"
+      ],
+      "detail": "They fly Buckbeak to Sirius and help him escape.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "s-shack",
+      "slot": 2,
+      "lane": "sirius",
+      "label": [
+        "Sirius",
+        "revealed"
+      ],
+      "detail": "Sirius explains his history with the Potters and Pettigrew.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "s-lake",
+      "slot": 3,
+      "lane": "sirius",
+      "label": [
+        "Attacked by",
+        "Dementors"
+      ],
+      "detail": "Sirius is saved by Harry’s Patronus and then taken captive.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "s-tower",
+      "slot": 5,
+      "lane": "sirius",
+      "label": [
+        "Flies away"
+      ],
+      "detail": "Sirius escapes on Buckbeak.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "b-rescue",
+      "slot": 1,
+      "lane": "buckbeak",
+      "label": [
+        "Rescued"
+      ],
+      "detail": "Buckbeak is led away before the execution.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "b-flight",
+      "slot": 5,
+      "lane": "buckbeak",
+      "label": [
+        "Rescue",
+        "flight"
+      ],
+      "detail": "Buckbeak carries Harry and Hermione to the tower and Sirius to safety.",
+      "source": "Harry Potter and the Prisoner of Azkaban (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    }
+  ],
+  "paths": [
+    {
+      "id": "hf",
+      "character": "harry",
+      "kind": "forward",
+      "events": [
+        "h-hut",
+        "h-shack",
+        "h-lake",
+        "h-hospital"
+      ],
+      "label": "Harry’s first pass"
+    },
+    {
+      "id": "hr",
+      "character": "harry",
+      "kind": "reverse",
+      "events": [
+        "h-hospital",
+        "h-return"
+      ],
+      "label": "Harry travels back"
+    },
+    {
+      "id": "ha",
+      "character": "harry",
+      "kind": "forward",
+      "events": [
+        "h-return",
+        "h-patronus",
+        "h-rescue"
+      ],
+      "label": "Harry’s return"
+    },
+    {
+      "id": "mf",
+      "character": "hermione",
+      "kind": "forward",
+      "events": [
+        "m-hut",
+        "m-shack",
+        "m-hospital"
+      ],
+      "label": "Hermione’s first pass"
+    },
+    {
+      "id": "mr",
+      "character": "hermione",
+      "kind": "reverse",
+      "events": [
+        "m-hospital",
+        "m-return"
+      ],
+      "label": "Hermione turns back time"
+    },
+    {
+      "id": "ma",
+      "character": "hermione",
+      "kind": "forward",
+      "events": [
+        "m-return",
+        "m-free",
+        "m-tower"
+      ],
+      "label": "Hermione’s return"
+    },
+    {
+      "id": "sf",
+      "character": "sirius",
+      "kind": "forward",
+      "events": [
+        "s-shack",
+        "s-lake",
+        "s-tower"
+      ],
+      "label": "Sirius"
+    },
+    {
+      "id": "bf",
+      "character": "buckbeak",
+      "kind": "forward",
+      "events": [
+        "b-rescue",
+        "b-flight"
+      ],
+      "label": "Buckbeak"
+    },
+    {
+      "id": "patronus-link",
+      "character": "harry",
+      "kind": "causal",
+      "events": [
+        "h-patronus",
+        "h-lake"
+      ],
+      "label": "The Patronus Harry saw was his own"
+    },
+    {
+      "id": "rescue-link",
+      "character": "buckbeak",
+      "kind": "causal",
+      "events": [
+        "m-free",
+        "b-rescue",
+        "b-flight",
+        "s-tower"
+      ],
+      "label": "Rescuing Buckbeak enables Sirius’s escape"
+    }
+  ],
+  "rails": [],
+  "layout": {
+    "branches": [],
+    "breaks": [],
+    "jumps": [
+      [
+        "Hagrid",
+        0
+      ],
+      [
+        "The lake",
+        3
+      ],
+      [
+        "Hospital wing",
+        4
+      ],
+      [
+        "Escape",
+        5
+      ]
+    ]
+  },
+  "notes": [
+    "This is a schematic reconstruction of the film’s Time-Turner sequence, not a minute-by-minute schedule. The later Harry and Hermione coexist with their earlier selves.",
+    "The jump back changes the travelers’ personal order; the map treats the depicted rescue as part of one self-consistent sequence.",
+    "Film references: https://www.youtube.com/watch?v=ESspqpksoNQ and https://www.youtube.com/watch?v=8RgQewIhF8g"
+  ]
+}

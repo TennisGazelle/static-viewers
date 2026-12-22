@@ -1,0 +1,566 @@
+{
+  "version": 2,
+  "slots": [
+    {
+      "id": 0,
+      "year": "The 14th",
+      "date": "Opera / Stalsk-12",
+      "note": ""
+    },
+    {
+      "id": 1,
+      "year": "Before Tallinn",
+      "date": "Oslo Freeport",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "year": "Later",
+      "date": "Tallinn heist",
+      "note": ""
+    },
+    {
+      "id": 3,
+      "year": "Later",
+      "date": "Tallinn turnstile",
+      "note": ""
+    },
+    {
+      "id": 4,
+      "year": "Afterward",
+      "date": "Return / aftermath",
+      "note": ""
+    }
+  ],
+  "characters": {
+    "protagonist": {
+      "label": "The Protagonist",
+      "color": "#2459af"
+    },
+    "neil": {
+      "label": "Neil",
+      "color": "#007d70"
+    },
+    "kat": {
+      "label": "Kat",
+      "color": "#bc2850"
+    },
+    "sator": {
+      "label": "Sator",
+      "color": "#78349b"
+    },
+    "team": {
+      "label": "Tenet teams",
+      "color": "#c94915"
+    }
+  },
+  "lanes": [
+    {
+      "id": "p-first",
+      "label": "Protagonist · forward",
+      "y": 150,
+      "character": "protagonist"
+    },
+    {
+      "id": "p-inverted",
+      "label": "Protagonist · inverted",
+      "y": 260,
+      "character": "protagonist"
+    },
+    {
+      "id": "p-return",
+      "label": "Protagonist · restored",
+      "y": 370,
+      "character": "protagonist"
+    },
+    {
+      "id": "neil",
+      "label": "Neil",
+      "y": 480,
+      "character": "neil"
+    },
+    {
+      "id": "kat",
+      "label": "Kat",
+      "y": 590,
+      "character": "kat"
+    },
+    {
+      "id": "sator",
+      "label": "Sator",
+      "y": 700,
+      "character": "sator"
+    },
+    {
+      "id": "red",
+      "label": "Red team · forward",
+      "y": 810,
+      "character": "team"
+    },
+    {
+      "id": "blue",
+      "label": "Blue team · inverted",
+      "y": 920,
+      "character": "team"
+    }
+  ],
+  "events": [
+    {
+      "id": "p-opera",
+      "slot": 0,
+      "lane": "p-first",
+      "label": [
+        "Opera",
+        "siege"
+      ],
+      "detail": "The Protagonist survives the Kyiv opera operation and is drawn into Tenet.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "p-oslo",
+      "slot": 1,
+      "lane": "p-first",
+      "label": [
+        "Freeport",
+        "break-in"
+      ],
+      "detail": "At Oslo Freeport he fights a masked inverted assailant, later revealed to be himself.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "p-heist",
+      "slot": 2,
+      "lane": "p-first",
+      "label": [
+        "Tallinn",
+        "heist"
+      ],
+      "detail": "The Protagonist and Neil steal what they believe is plutonium, an Algorithm component.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "p-interrogate",
+      "slot": 3,
+      "lane": "p-first",
+      "label": [
+        "Turnstile",
+        "interrogation"
+      ],
+      "detail": "Sator uses inverted Kat as leverage; the Protagonist later enters the turnstile to try to save her.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "p-invert",
+      "slot": 3,
+      "lane": "p-inverted",
+      "label": [
+        "Inverts"
+      ],
+      "detail": "He moves backward through the Tallinn chase; the inverted car crashes.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "p-fight",
+      "slot": 1,
+      "lane": "p-inverted",
+      "label": [
+        "Freeport",
+        "fight"
+      ],
+      "detail": "Traveling back to Oslo, he encounters his earlier self and enters the turnstile.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "p-restore",
+      "slot": 1,
+      "lane": "p-return",
+      "label": [
+        "Restored",
+        "at Oslo"
+      ],
+      "detail": "He emerges moving forward again, after his earlier self’s Freeport encounter.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "p-stalsk",
+      "slot": 0,
+      "lane": "p-return",
+      "label": [
+        "Recovers",
+        "the Algorithm"
+      ],
+      "detail": "At Stalsk-12 the Protagonist and Ives attempt to secure the Algorithm during the temporal pincer.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "p-future",
+      "slot": 4,
+      "lane": "p-return",
+      "label": [
+        "Tenet’s",
+        "origin"
+      ],
+      "detail": "Neil reveals their friendship runs opposite ways and that the Protagonist will establish Tenet in the future.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "n-oslo",
+      "slot": 1,
+      "lane": "neil",
+      "label": [
+        "Freeport",
+        "operation"
+      ],
+      "detail": "Neil helps the Protagonist with the Oslo operation.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "n-heist",
+      "slot": 2,
+      "lane": "neil",
+      "label": [
+        "Tallinn",
+        "operation"
+      ],
+      "detail": "Neil drives during the heist and helps rescue Kat.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "n-invert",
+      "slot": 3,
+      "lane": "neil",
+      "label": [
+        "Travels",
+        "back"
+      ],
+      "detail": "Neil accompanies the inverted Protagonist and Kat back toward Oslo.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "n-stalsk",
+      "slot": 0,
+      "lane": "neil",
+      "label": [
+        "Stalsk-12",
+        "and the gate"
+      ],
+      "detail": "Neil participates in the operation and later reveals he must return to the locked gate, where a masked teammate saves the Protagonist.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "k-heist",
+      "slot": 2,
+      "lane": "kat",
+      "label": [
+        "Taken",
+        "hostage"
+      ],
+      "detail": "Sator holds Kat hostage during the Tallinn chase.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "k-wounded",
+      "slot": 3,
+      "lane": "kat",
+      "label": [
+        "Wounded"
+      ],
+      "detail": "Inverted Sator shoots Kat; she is inverted for treatment.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "k-vietnam",
+      "slot": 0,
+      "lane": "kat",
+      "label": [
+        "Vietnam",
+        "yacht"
+      ],
+      "detail": "A later Kat confronts Sator on the yacht while the Stalsk-12 operation unfolds.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "s-vietnam",
+      "slot": 0,
+      "lane": "sator",
+      "label": [
+        "Yacht",
+        "confrontation"
+      ],
+      "detail": "Sator plans to die on a happier day, triggering the dead-man switch; Kat kills him.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "s-ambush",
+      "slot": 2,
+      "lane": "sator",
+      "label": [
+        "Inverted",
+        "ambush"
+      ],
+      "detail": "Sator uses foreknowledge and an inverted team during the Tallinn chase.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "s-turn",
+      "slot": 3,
+      "lane": "sator",
+      "label": [
+        "Turnstile"
+      ],
+      "detail": "The Tallinn confrontation is seen from both sides of the turnstile.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "red-start",
+      "slot": 0,
+      "lane": "red",
+      "label": [
+        "Red team",
+        "moves forward"
+      ],
+      "detail": "The forward team attacks through the ten-minute operation.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "blue-start",
+      "slot": 0,
+      "lane": "blue",
+      "label": [
+        "Blue team",
+        "moves backward"
+      ],
+      "detail": "The inverted team traverses the same operation in the opposite temporal direction.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "team-goal",
+      "slot": 0,
+      "lane": "red",
+      "label": [
+        "Secure the",
+        "Algorithm"
+      ],
+      "detail": "The operation diverts Sator’s forces while the Algorithm is recovered.",
+      "source": "Tenet (2020) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    }
+  ],
+  "paths": [
+    {
+      "id": "pf",
+      "character": "protagonist",
+      "kind": "forward",
+      "events": [
+        "p-opera",
+        "p-oslo",
+        "p-heist",
+        "p-interrogate"
+      ],
+      "label": "Forward mission"
+    },
+    {
+      "id": "pi",
+      "character": "protagonist",
+      "kind": "reverse",
+      "events": [
+        "p-interrogate",
+        "p-invert",
+        "p-fight"
+      ],
+      "label": "Inverted journey to Oslo"
+    },
+    {
+      "id": "pr",
+      "character": "protagonist",
+      "kind": "forward",
+      "events": [
+        "p-restore",
+        "p-future"
+      ],
+      "label": "Restored forward direction"
+    },
+    {
+      "id": "ps",
+      "character": "protagonist",
+      "kind": "causal",
+      "events": [
+        "p-fight",
+        "p-oslo"
+      ],
+      "label": "The masked assailant is the Protagonist"
+    },
+    {
+      "id": "nf",
+      "character": "neil",
+      "kind": "forward",
+      "events": [
+        "n-oslo",
+        "n-heist",
+        "n-invert"
+      ],
+      "label": "Neil’s mission"
+    },
+    {
+      "id": "nr",
+      "character": "neil",
+      "kind": "reverse",
+      "events": [
+        "n-invert",
+        "n-stalsk"
+      ],
+      "label": "Neil travels back toward the operation"
+    },
+    {
+      "id": "kf",
+      "character": "kat",
+      "kind": "forward",
+      "events": [
+        "k-heist",
+        "k-wounded"
+      ],
+      "label": "Kat in Tallinn"
+    },
+    {
+      "id": "kr",
+      "character": "kat",
+      "kind": "reverse",
+      "events": [
+        "k-wounded",
+        "k-vietnam"
+      ],
+      "label": "Kat travels back to Vietnam"
+    },
+    {
+      "id": "sf",
+      "character": "sator",
+      "kind": "forward",
+      "events": [
+        "s-ambush",
+        "s-turn"
+      ],
+      "label": "Sator in Tallinn"
+    },
+    {
+      "id": "sr",
+      "character": "sator",
+      "kind": "reverse",
+      "events": [
+        "s-turn",
+        "s-vietnam"
+      ],
+      "label": "Sator returns to Vietnam"
+    },
+    {
+      "id": "red-path",
+      "character": "team",
+      "kind": "forward",
+      "events": [
+        "red-start",
+        "team-goal"
+      ],
+      "label": "Red team"
+    },
+    {
+      "id": "blue-link",
+      "character": "team",
+      "kind": "causal",
+      "events": [
+        "blue-start",
+        "team-goal"
+      ],
+      "label": "The two teams coordinate the pincer"
+    },
+    {
+      "id": "gate",
+      "character": "neil",
+      "kind": "causal",
+      "events": [
+        "n-stalsk",
+        "p-stalsk"
+      ],
+      "label": "Neil’s gate intervention"
+    },
+    {
+      "id": "p-back-to-14",
+      "character": "protagonist",
+      "kind": "reverse",
+      "events": [
+        "p-restore",
+        "p-stalsk"
+      ],
+      "label": "The journey back to the 14th, with a later return to forward motion compressed"
+    }
+  ],
+  "rails": [],
+  "layout": {
+    "branches": [],
+    "breaks": [],
+    "jumps": [
+      [
+        "The 14th",
+        0
+      ],
+      [
+        "Oslo",
+        1
+      ],
+      [
+        "Tallinn",
+        2
+      ],
+      [
+        "Turnstile",
+        3
+      ]
+    ]
+  },
+  "notes": [
+    "This schematic groups intervals and simultaneous action; horizontal spacing is editorial, not a proportional calendar. The film does not provide a complete dated itinerary for every inversion.",
+    "Arrows follow each person’s experience. Dashed paths show backward travel; a return to forward motion requires another turnstile. The Stalsk-12 teams occupy the same ten-minute battle in opposing directions.",
+    "Film reference: Christopher Nolan, Tenet screenplay, https://raindance.org/wp-content/uploads/2023/12/Tenet.pdf"
+  ]
+}

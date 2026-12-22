@@ -1,0 +1,630 @@
+{
+  "version": 2,
+  "slots": [
+    {
+      "id": 0,
+      "year": "2004",
+      "date": "Before Monday",
+      "note": "Prototype discovery"
+    },
+    {
+      "id": 1,
+      "year": "2004",
+      "date": "Mon · AM",
+      "note": "Failsafe window"
+    },
+    {
+      "id": 2,
+      "year": "2004",
+      "date": "Mon · later",
+      "note": "First human trip"
+    },
+    {
+      "id": 3,
+      "year": "2004",
+      "date": "Tue",
+      "note": "Trading"
+    },
+    {
+      "id": 4,
+      "year": "2004",
+      "date": "Wed",
+      "note": "Aaron finds failsafe"
+    },
+    {
+      "id": 5,
+      "year": "2004",
+      "date": "Thu",
+      "note": "Party / revisions"
+    },
+    {
+      "id": 6,
+      "year": "2004",
+      "date": "Thu night",
+      "note": "Granger anomaly"
+    },
+    {
+      "id": 7,
+      "year": "2004",
+      "date": "Fri / later",
+      "note": "Departure / aftermath"
+    },
+    {
+      "id": 8,
+      "year": "2004+",
+      "date": "Later",
+      "note": "Larger machine"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "primer-root",
+      "label": "PRIMER · SHARED HISTORY",
+      "y": 148,
+      "character": "lab"
+    },
+    {
+      "id": "abe1",
+      "label": "Abe 1 · original",
+      "y": 240,
+      "character": "abe"
+    },
+    {
+      "id": "abe2",
+      "label": "Abe 2 · first returned",
+      "y": 340,
+      "character": "abe"
+    },
+    {
+      "id": "abe3",
+      "label": "Abe 3 · reset attempt",
+      "y": 440,
+      "character": "abe"
+    },
+    {
+      "id": "aaron1",
+      "label": "Aaron 1 · original",
+      "y": 540,
+      "character": "aaron"
+    },
+    {
+      "id": "aaron2",
+      "label": "Aaron 2 · first failsafe",
+      "y": 640,
+      "character": "aaron"
+    },
+    {
+      "id": "aaron3",
+      "label": "Aaron 3+ · subsequent passes",
+      "y": 740,
+      "character": "aaron"
+    },
+    {
+      "id": "granger",
+      "label": "Granger · future copy",
+      "y": 840,
+      "character": "granger"
+    },
+    {
+      "id": "primer-branch",
+      "label": "REVISED HISTORIES",
+      "y": 940,
+      "character": "lab"
+    }
+  ],
+  "events": [
+    {
+      "id": "discover",
+      "slot": 0,
+      "lane": "primer-root",
+      "label": [
+        "Accidental",
+        "discovery"
+      ],
+      "detail": "The engineers discover that their prototype permits objects to experience repeated time.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-build",
+      "slot": 1,
+      "lane": "abe1",
+      "label": [
+        "Abe prepares",
+        "the box / failsafe"
+      ],
+      "detail": "Abe secretly builds a human-scale machine and retains a longer-running backup.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-enter",
+      "slot": 2,
+      "lane": "abe1",
+      "label": [
+        "Abe 1 enters"
+      ],
+      "detail": "Abe completes his initial human journey into the past.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-exit",
+      "slot": 1,
+      "lane": "abe2",
+      "label": [
+        "Abe 2 emerges"
+      ],
+      "detail": "A returned Abe coexists with the original. Numbering is a schematic personal-pass convention.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-reveal",
+      "slot": 2,
+      "lane": "abe2",
+      "label": [
+        "Shows Aaron",
+        "the discovery"
+      ],
+      "detail": "Abe explains what has happened; the film withholds some prior history.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-trade",
+      "slot": 3,
+      "lane": "abe2",
+      "label": [
+        "Trading loops"
+      ],
+      "detail": "Abe and Aaron use repeated time to exploit advance knowledge of market movements; intermediate copies are collapsed.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-learn",
+      "slot": 2,
+      "lane": "aaron1",
+      "label": [
+        "Learns of",
+        "the machine"
+      ],
+      "detail": "Aaron learns about Abe's discovery in the initial history as reconstructed.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-trade",
+      "slot": 3,
+      "lane": "aaron1",
+      "label": [
+        "Trading loops"
+      ],
+      "detail": "The ordinary working-day returns are grouped here rather than enumerated.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-find",
+      "slot": 4,
+      "lane": "aaron1",
+      "label": [
+        "Finds Abe's",
+        "failsafe"
+      ],
+      "detail": "Aaron discovers the backup and uses it to return further than Abe expects.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-return",
+      "slot": 1,
+      "lane": "aaron2",
+      "label": [
+        "Aaron 2 returns"
+      ],
+      "detail": "Aaron returns with an additional box, enabling a private earlier reset.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-replace",
+      "slot": 2,
+      "lane": "aaron2",
+      "label": [
+        "Replaces earlier",
+        "Aaron"
+      ],
+      "detail": "A returned Aaron sidelines his earlier self and records conversations to reproduce them later.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-repeat",
+      "slot": 4,
+      "lane": "aaron2",
+      "label": [
+        "Record / reset"
+      ],
+      "detail": "Another pass gives Aaron the information needed to reproduce conversations; precise entry timing is interpretive.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-later",
+      "slot": 1,
+      "lane": "aaron3",
+      "label": [
+        "Aaron 3+ returns"
+      ],
+      "detail": "A further returned Aaron uses the private reset and recorded conversations. Additional party iterations may exist.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-party",
+      "slot": 5,
+      "lane": "aaron3",
+      "label": [
+        "Party revisions"
+      ],
+      "detail": "Repeated attempts change the outcome of a confrontation involving Rachel; exact number of iterations is not established.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "granger-appear",
+      "slot": 6,
+      "lane": "granger",
+      "label": [
+        "Granger appears"
+      ],
+      "detail": "An unexpected future version of Thomas Granger appears; his origin and entry are not resolved.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "granger-origin",
+      "slot": 7,
+      "lane": "granger",
+      "label": [
+        "Unknown origin?"
+      ],
+      "detail": "A later entry is a diagrammatic possibility only, not an established event or date.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "hypothesis",
+      "dy": 25
+    },
+    {
+      "id": "abe-crisis",
+      "slot": 6,
+      "lane": "abe2",
+      "label": [
+        "Granger crisis",
+        "prompts reset"
+      ],
+      "detail": "Abe concludes the situation must be undone and uses his failsafe.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-reset",
+      "slot": 1,
+      "lane": "abe3",
+      "label": [
+        "Abe 3 returns"
+      ],
+      "detail": "Abe travels back to prevent the experiment, unaware Aaron has already intervened.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-meet",
+      "slot": 2,
+      "lane": "abe3",
+      "label": [
+        "Meets returned",
+        "Aaron"
+      ],
+      "detail": "Abe encounters a version of Aaron already equipped with recordings; the reset is not clean.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-party",
+      "slot": 5,
+      "lane": "abe3",
+      "label": [
+        "Final party pass"
+      ],
+      "detail": "Abe and Aaron cooperate on a revision of the party events.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "abe-stay",
+      "slot": 7,
+      "lane": "abe3",
+      "label": [
+        "Stays behind"
+      ],
+      "detail": "Abe remains to prevent earlier selves from discovering time travel.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "aaron-leave",
+      "slot": 7,
+      "lane": "aaron3",
+      "label": [
+        "Leaves Abe"
+      ],
+      "detail": "The partnership breaks down and Aaron departs.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    },
+    {
+      "id": "large-box",
+      "slot": 8,
+      "lane": "aaron3",
+      "label": [
+        "Larger machine"
+      ],
+      "detail": "The film ends with Aaron overseeing construction of a much larger machine abroad.",
+      "source": "Primer (2004) · film reconstruction",
+      "status": "film",
+      "dy": -16
+    }
+  ],
+  "paths": [
+    {
+      "id": "abe-original",
+      "character": "abe",
+      "kind": "forward",
+      "events": [
+        "abe-build",
+        "abe-enter"
+      ],
+      "label": "Abe 1 · original",
+      "tag": "Abe 1"
+    },
+    {
+      "id": "abe-return",
+      "character": "abe",
+      "kind": "reverse",
+      "events": [
+        "abe-enter",
+        "abe-exit"
+      ],
+      "label": "Abe 1 → 2",
+      "tag": "1 → 2"
+    },
+    {
+      "id": "abe-returned",
+      "character": "abe",
+      "kind": "forward",
+      "events": [
+        "abe-exit",
+        "abe-reveal",
+        "abe-trade",
+        "abe-crisis"
+      ],
+      "label": "Abe 2 · returned",
+      "tag": "Abe 2"
+    },
+    {
+      "id": "abe-failsafe",
+      "character": "abe",
+      "kind": "reverse",
+      "events": [
+        "abe-crisis",
+        "abe-reset"
+      ],
+      "label": "Abe 2 → 3",
+      "tag": "2 → 3"
+    },
+    {
+      "id": "abe-last",
+      "character": "abe",
+      "kind": "forward",
+      "events": [
+        "abe-reset",
+        "abe-meet",
+        "abe-party",
+        "abe-stay"
+      ],
+      "label": "Abe 3 · failsafe pass",
+      "tag": "Abe 3"
+    },
+    {
+      "id": "aaron-original",
+      "character": "aaron",
+      "kind": "forward",
+      "events": [
+        "aaron-learn",
+        "aaron-trade",
+        "aaron-find"
+      ],
+      "label": "Aaron 1 · original",
+      "tag": "Aaron 1"
+    },
+    {
+      "id": "aaron-back",
+      "character": "aaron",
+      "kind": "reverse",
+      "events": [
+        "aaron-find",
+        "aaron-return"
+      ],
+      "label": "Aaron 1 → 2",
+      "tag": "1 → 2"
+    },
+    {
+      "id": "aaron-second",
+      "character": "aaron",
+      "kind": "forward",
+      "events": [
+        "aaron-return",
+        "aaron-replace",
+        "aaron-repeat"
+      ],
+      "label": "Aaron 2 · first failsafe",
+      "tag": "Aaron 2"
+    },
+    {
+      "id": "aaron-back-again",
+      "character": "aaron",
+      "kind": "reverse",
+      "events": [
+        "aaron-repeat",
+        "aaron-later"
+      ],
+      "label": "Aaron 2 → 3+",
+      "tag": "2 → 3+"
+    },
+    {
+      "id": "aaron-final",
+      "character": "aaron",
+      "kind": "forward",
+      "events": [
+        "aaron-later",
+        "aaron-party",
+        "aaron-leave",
+        "large-box"
+      ],
+      "label": "Aaron 3+ · subsequent passes",
+      "tag": "Aaron 3+"
+    },
+    {
+      "id": "granger-unknown",
+      "character": "granger",
+      "kind": "uncertain",
+      "events": [
+        "granger-origin",
+        "granger-appear"
+      ],
+      "label": "Granger's return · unknown origin"
+    },
+    {
+      "id": "party-pair",
+      "character": "abe",
+      "kind": "causal",
+      "events": [
+        "abe-party",
+        "aaron-party"
+      ],
+      "label": "Shared party revision"
+    },
+    {
+      "id": "granger-trigger",
+      "character": "granger",
+      "kind": "causal",
+      "events": [
+        "granger-appear",
+        "abe-crisis"
+      ],
+      "label": "Anomaly prompts reset"
+    }
+  ],
+  "rails": [
+    {
+      "id": "primer-common",
+      "from": 0,
+      "to": 1,
+      "lane": "primer-root",
+      "label": "Original history",
+      "kind": "common"
+    },
+    {
+      "id": "primer-revised",
+      "from": 1,
+      "to": 8,
+      "lane": "primer-branch",
+      "label": "Repeated revisions · branch count unknown",
+      "kind": "uncertain"
+    }
+  ],
+  "layout": {
+    "sourceBand": {
+      "y": 100,
+      "height": 810
+    },
+    "branches": [
+      {
+        "slot": 1,
+        "from": "primer-root",
+        "to": "primer-branch"
+      }
+    ],
+    "breaks": [
+      8
+    ],
+    "jumps": [
+      [
+        "Discovery",
+        0
+      ],
+      [
+        "Failsafe",
+        1
+      ],
+      [
+        "Trading",
+        3
+      ],
+      [
+        "Granger",
+        6
+      ],
+      [
+        "Aftermath",
+        8
+      ]
+    ]
+  },
+  "notes": [
+    "2004 is a display year based on film release, not an asserted in-world calendar date. Day placements and instance numbers are a simplified reconstruction, not a definitive film chronology.",
+    "Ordinary trading loops and repeated party attempts are compressed. The film does not establish a complete count of branches or Aaron's iterations.",
+    "Abe and Aaron labels describe successive personal passes through time rather than a count of surviving copies. The Granger entry point is unresolved."
+  ],
+  "characters": {
+    "aaron": {
+      "label": "Aaron",
+      "color": "#bc2850"
+    },
+    "abe": {
+      "label": "Abe",
+      "color": "#2459af"
+    },
+    "granger": {
+      "label": "Thomas Granger",
+      "color": "#78349b"
+    },
+    "lab": {
+      "label": "Discovery",
+      "color": "#c94915"
+    }
+  }
+}

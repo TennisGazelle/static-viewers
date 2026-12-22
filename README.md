@@ -6,6 +6,7 @@ A React + Vite single-page app hosting standalone visual explainers and explorat
 
 ## Pages
 
+- `/film-timelines` — interactive, spoiler-filled timeline maps for Primer, Harry Potter and the Prisoner of Azkaban, and Tenet
 - [`/color-atlas`](https://tennisgazelle.github.io/static-viewers/color-atlas) — named colors across mathematical color spaces
 - [`/star-wars-musical-themes`](https://tennisgazelle.github.io/static-viewers/star-wars-musical-themes)
 - [`/oppenheimer-plot-map`](https://tennisgazelle.github.io/static-viewers/oppenheimer-plot-map)
