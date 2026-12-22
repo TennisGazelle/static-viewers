@@ -10,6 +10,10 @@ function Home() {
       </header>
 
       <nav className="viewer-list" aria-label="Viewers and related projects">
+        <Link to="/film-timelines">
+          <span>Film timelines</span>
+          <span aria-hidden="true">&rarr;</span>
+        </Link>
         <Link to="/spin-ice">
           <span>Spin ice</span>
           <span aria-hidden="true">&rarr;</span>

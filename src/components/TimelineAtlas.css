@@ -1,0 +1,92 @@
+@font-face {
+  font-family: "Jost Atlas";
+  src: url("./timeline-fonts/Jost-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost Atlas";
+  src: url("./timeline-fonts/Jost-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.timeline-atlas-page {
+& {
+  font-family: "Jost Atlas", "Trebuchet MS", sans-serif;
+  color: #172f4b;
+  background: #fafbf9;
+  font-synthesis: none;
+  --ink: #172f4b;
+  --muted: #4c6171;
+  --rule: #b6c2c9;
+}
+* { box-sizing: border-box; }
+
+main { max-width: 1800px; margin: auto; padding: 0 clamp(16px, 4vw, 64px); }
+.masthead {
+  display: flex; justify-content: space-between; gap: 12px;
+  border-top: 5px solid var(--ink); border-bottom: 1px solid var(--rule);
+  padding: 15px 0; font-size: 12px; letter-spacing: .12em; font-weight: 700;
+}
+.intro { max-width: 800px; padding: 42px 0 28px; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--muted); }
+.intro h1 { font-size: clamp(45px, 7vw, 85px); line-height: 1; letter-spacing: -.035em; margin: 12px 0 20px; }
+.dek { font-size: clamp(19px, 2.4vw, 26px); line-height: 1.4; max-width: 640px; }
+.notice { font-size: 15px; color: var(--muted); line-height: 1.45; }
+.atlas { border-top: 3px solid var(--ink); }
+.controls { padding: 20px 0; }
+.controls h2, .notes h2 { font-size: 25px; line-height: 1.2; margin: 0 0 7px; }
+.controls p, .notes p { font-size: 15px; color: var(--muted); margin: 0 0 15px; }
+.filters, .jumps, .legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+button {
+  font: inherit; font-size: 14px; cursor: pointer; border: 1px solid var(--rule);
+  background: white; color: var(--ink); border-radius: 4px; padding: 7px 11px;
+}
+button:hover, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button[aria-pressed=false] { color: var(--muted); background: #eff2f3; }
+button[aria-pressed=false] i { opacity: .35; }
+button[aria-pressed=true] { border-color: #8799a3; }
+.filters i { display: inline-block; width: 19px; height: 5px; margin: 0 7px 3px 0; border-radius: 2px; }
+.legend { font-size: 14px; gap: 8px 17px; }
+.legend label { display: flex; gap: 6px; align-items: center; }
+.jumps button { background: transparent; }
+.inspector {
+  display: grid; grid-template-columns: minmax(160px,1fr) minmax(240px,2fr) auto;
+  align-items: center; gap: 20px; border-block: 1px solid var(--rule); background: #edf2f5; padding: 15px 20px;
+}
+.inspector h3 { font-size: 23px; margin: 5px 0; }
+.inspector p { font-size: 15px; line-height: 1.45; margin: 0 0 7px; }
+.inspector small, footer { color: var(--muted); }
+.scroll-hint { text-align: right; font-size: 13px; color: var(--muted); margin: 12px 0 5px; }
+.graph-scroll {
+  overflow-x: auto; border: 1px solid var(--rule); background: white;
+  overscroll-behavior-inline: contain; scrollbar-color: #899aa6 #edf1f3;
+}
+.worldline { display: block; max-width: none; user-select: none; }
+.worldline text { fill: var(--ink); text-anchor: middle; }
+.axis-year { font-size: 24px; font-weight: 700; }
+.axis-date { font-size: 14px; font-weight: 700; }
+.worldline .axis-break { font-size: 17px; fill: #8594a0; }
+.worldline .lane-label { text-anchor: start; font-size: 14px; font-weight: 700; }
+.worldline .lock-label { text-anchor: start; font-size: 13px; font-weight: 700; letter-spacing: .07em; }
+.rail-label, .event-label { paint-order: stroke; stroke: white; stroke-width: 5px; stroke-linejoin: round; }
+.rail-label { font-size: 13px; font-weight: 700; }
+.event-label { font-size: 14px; font-weight: 700; }
+.event { cursor: pointer; outline: none; }
+.event:focus-visible .station-target, .event:hover .station-target { stroke: var(--ink); stroke-width: 2px; }
+.notes { padding: 32px 0; max-width: 900px; }
+.notes li { line-height: 1.5; margin: 10px 0; font-size: 15px; }
+footer { padding: 20px 0 40px; border-top: 1px solid var(--rule); font-size: 13px; }
+@media (max-width:650px) {
+  .masthead { font-size: 10px; }
+  .inspector { grid-template-columns: 1fr; gap: 8px; }
+  .intro { padding-top: 28px; }
+  button { min-height: 40px; }
+}
+
+}
+.timeline-atlas-page { background:#fafbf9; min-height:100svh; color-scheme:light; }
+.timeline-atlas-page :is(h1,h2,h3,a) { color:var(--ink); }
+.timeline-atlas-page .map-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:0 0 22px; }
+.timeline-atlas-page .map-tabs button[aria-pressed=true] { background:var(--ink); color:white; }
