@@ -128,3 +128,23 @@ test('XL and XXL lattice seeds preserve charge and a pair annihilates in one fra
   assert.equal(next.cells.filter((_,i)=>charge(next,i)!==0).length,0)
  }
 })
+
+test('Life-inspired seeds flip distinct shared spins and preserve charge', () => {
+ const seeds = [['line',4], ['cross',5], ['ring',6], ['glider-spark',5], ['gun-spark',8]]
+ const rule = compileRule(DEFAULT_RULE)
+ for (const size of [1,2,3,4]) for (const [seed,count] of seeds) {
+  let model = loadPattern(size,seed)
+  const changed = model.spins.filter(s=>s.sign!==s.initial)
+  assert.equal(changed.length,count)
+  assert.ok(changed.every(s=>s.cells.length===2))
+  assert.equal(model.cells.reduce((sum,_,i)=>sum+charge(model,i),0),0)
+  let magnitude=model.cells.reduce((sum,_,i)=>sum+Math.abs(charge(model,i)),0)
+  assert.ok(magnitude>0)
+  for(let frame=0;frame<3;frame++) {
+   model=evolve(model,rule,0.5)
+   const next=model.cells.reduce((sum,_,i)=>sum+Math.abs(charge(model,i)),0)
+   assert.ok(next<=magnitude)
+   magnitude=next
+  }
+ }
+})

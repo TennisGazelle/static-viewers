@@ -24,7 +24,7 @@ export function lattice(n: number) {
 }
 
 export type Model = ReturnType<typeof lattice>
-export type Pattern = 'balanced' | 'pair' | 'separated' | 'two-pairs' | 'random'
+export type Pattern = 'balanced' | 'pair' | 'separated' | 'two-pairs' | 'line' | 'cross' | 'ring' | 'glider-spark' | 'gun-spark' | 'random'
 export function charge(model: Model, index: number): number {
  const cell=model.cells[index]
  return cell.spins.reduce((total,i)=>total+model.spins[i].sign*(cell.a?1:-1),0)/2
@@ -39,6 +39,28 @@ export function loadPattern(size: number, pattern: Pattern, random: ()=>number =
  const interior=model.spins.map((spin,id)=>({spin,id})).filter(({spin})=>spin.cells.length===2)
   .sort((a,b)=>Math.hypot(...a.spin.p)-Math.hypot(...b.spin.p))
  if(!interior.length)return model
+ // Life-inspired arrangements select distinct shared magnets nearest these target points.
+ // They are geometric starting states, not claims of oscillation or propulsion.
+ const shapes: Partial<Record<Pattern,V[]>> = {
+  line: [[-3,0,0],[-1,0,0],[1,0,0],[3,0,0]],
+  cross: [[0,0,0],[-2,0,0],[2,0,0],[0,-2,0],[0,2,0]],
+  ring: [[-2,-2,0],[0,-2,0],[2,-2,0],[-2,2,0],[0,2,0],[2,2,0]],
+  'glider-spark': [[0,-2,0],[2,0,0],[-2,2,0],[0,2,0],[2,2,0]],
+  'gun-spark': [[-3,-2,0],[-3,0,0],[-3,2,0],[0,-1,0],[0,1,0],[3,-2,0],[3,0,0],[3,2,0]]
+ }
+ const targets=shapes[pattern]
+ if(targets){
+  const chosen=new Set<number>()
+  for(const target of targets){
+   const candidate=interior.filter(({id})=>!chosen.has(id)).reduce((best,item)=>{
+    const distance=(p:V)=>Math.hypot(p[0]-target[0],p[1]-target[1],p[2]-target[2])
+    return distance(item.spin.p)<distance(best.spin.p)?item:best
+   })
+   chosen.add(candidate.id)
+  }
+  for(const id of chosen)model=flipSpin(model,id)
+  return model
+ }
  const first=interior[0]
  model=flipSpin(model,first.id)
  if(pattern==='pair')return model
