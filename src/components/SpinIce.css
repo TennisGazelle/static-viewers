@@ -3,3 +3,5 @@
 .spin-error{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;background:#080e1b;color:#fff;text-align:center}.spin-error button{font:inherit;padding:.6rem;border-radius:6px}
 
 .spin-patterns{display:flex;flex-direction:column;gap:.65rem;border-block:1px solid #52677b;padding:1rem 0}.spin-patterns h2{margin:0}.spin-patterns p{font-size:.85rem;line-height:1.4}.spin-controls{display:flex;gap:.5rem}
+
+.spin-patterns textarea{width:100%;box-sizing:border-box;font:inherit;padding:.6rem;border-radius:6px;resize:vertical}.spin-patterns code{overflow-wrap:anywhere}

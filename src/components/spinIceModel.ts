@@ -1,3 +1,4 @@
+import type { RuleContext } from './spinIceRule'
 export type V = [number, number, number]
 export type Cell = { p: V; spins: number[]; a: boolean }
 export type Spin = { p: V; axis: V; cells: number[]; sign: number; initial: number }
@@ -52,14 +53,19 @@ export function loadPattern(size: number, pattern: Pattern, random: ()=>number =
  const second=interior.slice().reverse().find(({spin})=>spin.cells.every(i=>!first.spin.cells.includes(i)))
  return second?flipSpin(model,second.id):model
 }
-// One asynchronous Metropolis attempt using E = sum(q²); boundary spins stay fixed.
-export function evolve(model: Model, temperature: number, choose: number, accept: number): Model {
+// Neighbor magnets share either tetrahedron with this magnet (six for an interior spin).
+export function neighborhood(model: Model, id: number): RuleContext {
+ const spin=model.spins[id]
+ const neighbors=new Set(spin.cells.flatMap(cell=>model.cells[cell].spins).filter(i=>i!==id))
+ const on=[...neighbors].filter(i=>model.spins[i].sign>0).length
+ const charges=spin.cells.map(i=>charge(model,i))
+ const north=charges.filter(q=>q>0).length, south=charges.filter(q=>q<0).length
+ return {on,off:neighbors.size-on,self:spin.sign>0?1:0,north,south,charged:north+south}
+}
+// One asynchronous update; fixed boundary spins avoid silently changing net cluster charge.
+export function evolve(model: Model, rule: (ctx: RuleContext)=>boolean, choose: number): Model {
  const candidates=model.spins.map((s,i)=>s.cells.length===2?i:-1).filter(i=>i>=0)
  if(!candidates.length)return model
- const id=candidates[Math.min(candidates.length-1,Math.floor(choose*candidates.length))]
- const cells=model.spins[id].cells
- const before=cells.reduce((sum,i)=>sum+charge(model,i)**2,0)
- const next=flipSpin(model,id)
- const delta=cells.reduce((sum,i)=>sum+charge(next,i)**2,0)-before
- return delta<=0 || (temperature>0 && accept<Math.exp(-delta/temperature))?next:model
+ const id=candidates[Math.max(0,Math.min(candidates.length-1,Math.floor(choose*candidates.length)))]
+ return rule(neighborhood(model,id))?flipSpin(model,id):model
 }
