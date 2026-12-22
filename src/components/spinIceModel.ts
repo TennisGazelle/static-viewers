@@ -60,7 +60,13 @@ export function neighborhood(model: Model, id: number): RuleContext {
  const on=[...neighbors].filter(i=>model.spins[i].sign>0).length
  const charges=spin.cells.map(i=>charge(model,i))
  const north=charges.filter(q=>q>0).length, south=charges.filter(q=>q<0).length
- return {on,off:neighbors.size-on,self:spin.sign>0?1:0,north,south,charged:north+south}
+ const next=flipSpin(model,id), after=spin.cells.map(i=>charge(next,i))
+ const empty=charges.every(q=>q===0), single=charges.filter(q=>q!==0).length===1
+ const opposite=charges.length===2 && charges[0]*charges[1]<0
+ const same=charges.length===2 && charges[0]*charges[1]>0
+ const annihilates=opposite && after.every(q=>q===0)
+ const moves_charge=single && after.filter(q=>q!==0).length===1 && after[0]===charges[1] && after[1]===charges[0]
+ return {on,off:neighbors.size-on,self:spin.sign>0?1:0,north,south,charged:north+south,empty,single,opposite,same,annihilates,moves_charge}
 }
 // One asynchronous update; fixed boundary spins avoid silently changing net cluster charge.
 export function evolve(model: Model, rule: (ctx: RuleContext)=>boolean, choose: number): Model {

@@ -1,5 +1,5 @@
 import test from 'node:test'
-import { compileRule, DEFAULT_RULE } from '../src/components/spinIceRule.ts'
+import { compileRule, DEFAULT_RULE, DEFAULT_ACTIONS, ruleFromActions } from '../src/components/spinIceRule.ts'
 import assert from 'node:assert/strict'
 import { lattice, loadPattern, charge, flipSpin, evolve, neighborhood } from '../src/components/spinIceModel.ts'
 
@@ -34,7 +34,7 @@ for (const size of [1, 2]) {
 }
 
 test('rule language parses conditions without executing code', () => {
- const ctx={on:2,off:4,self:1,north:1,south:0,charged:1}
+ const ctx={on:2,off:4,self:1,north:1,south:0,charged:1,empty:false,single:true,opposite:false,same:false,moves_charge:true,annihilates:false}
  assert.equal(compileRule(DEFAULT_RULE)(ctx),true)
  assert.equal(compileRule('when charged > 0 and on >= 3')(ctx),false)
  assert.equal(compileRule('when not (self == 0) and (on == 2 or south > 0)')(ctx),true)
@@ -50,5 +50,36 @@ test('default rule leaves balanced ice unchanged and responds to a pair', () => 
   for(let i=0;i<ids.length;i++) assert.equal(evolve(blank,rule,(i+0.5)/ids.length),blank)
   const pair=loadPattern(size,'pair')
   assert.ok(ids.some(id=>rule(neighborhood(pair,id))), 'existing charges can trigger the default rule')
+ }
+})
+
+test('polarity aliases and generated case rules', () => {
+ const ctx={on:2,off:4,self:1,north:1,south:0,charged:1,empty:false,single:true,opposite:false,same:false,moves_charge:true,annihilates:false}
+ assert.equal(compileRule('when self == north')(ctx),compileRule('when self == true')(ctx))
+ assert.equal(compileRule('when self == south')(ctx),compileRule('when self == false')(ctx))
+ assert.equal(compileRule('when north')(ctx),true)
+ assert.equal(compileRule('when south')(ctx),false)
+ assert.equal(compileRule('when north > 0')(ctx),true)
+ assert.equal(compileRule(ruleFromActions(DEFAULT_ACTIONS))(ctx),true)
+ assert.equal(compileRule(ruleFromActions({...DEFAULT_ACTIONS,single:'keep'}))(ctx),false)
+ assert.equal(compileRule(ruleFromActions({empty:'keep',single:'keep',opposite:'keep',same:'keep'}))(ctx),false)
+})
+
+test('default flip only moves or annihilates and preserves charge', () => {
+ const rule=compileRule(DEFAULT_RULE)
+ for (const size of [1,2]) for (const pattern of ['balanced','pair','separated','two-pairs','random']) {
+  const model=loadPattern(size,pattern,()=>0.15)
+  for (const [id,spin] of model.spins.entries()) {
+   if(spin.cells.length!==2)continue
+   const ctx=neighborhood(model,id)
+   assert.equal([ctx.empty,ctx.single,ctx.opposite,ctx.same].filter(Boolean).length,1)
+   if(!rule(ctx))continue
+   const next=flipSpin(model,id)
+   const before=spin.cells.map(i=>charge(model,i)), after=spin.cells.map(i=>charge(next,i))
+   assert.equal(before[0]+before[1],after[0]+after[1])
+   assert.ok(ctx.moves_charge || ctx.annihilates)
+   if(ctx.moves_charge)assert.deepEqual(after,[before[1],before[0]])
+   if(ctx.annihilates)assert.deepEqual(after,[0,0])
+  }
  }
 })
