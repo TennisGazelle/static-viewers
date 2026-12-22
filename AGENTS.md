@@ -20,10 +20,13 @@ React + Vite SPA hosting standalone viewer pages. Read this file, then the **one
 | Your task touches | Read | Code lives in |
 |--------------------|------|----------------|
 | Adding/editing a viewer page or route | [`docs/ai/architecture.md`](docs/ai/architecture.md#routing) | `src/pages/`, `src/App.tsx` |
+| Spin-ice model, rules, controls, or seeds | [`docs/ai/architecture.md`](docs/ai/architecture.md#spin-ice) | `src/components/SpinIce*`, `tests/spin-ice-model.test.mjs` |
+| Film timeline maps or data | [`docs/ai/architecture.md`](docs/ai/architecture.md#film-timelines) | `src/components/Timeline*`, `src/components/transitRoutes.ts`, `public/data/{primer,azkaban,tenet}.json` |
+| Home cards, share images, or deployment metadata | [`docs/ai/architecture.md`](docs/ai/architecture.md#project-cards-and-sharing) | `src/pages/Home.tsx`, `src/data/viewer-cards.json`, `scripts/` |
 | Graph rendering / d3-force layout | [`docs/ai/architecture.md`](docs/ai/architecture.md#graphs) | `src/components/*Graph.tsx` |
 | Graph data shape/rendering (nodes, links, confidence, dedup) | [`docs/ai/architecture.md`](docs/ai/architecture.md#graphs) | `public/data/*.json` |
 | Star Wars catalogue data *content* (which theme, taxonomy, source page) | [`STAR_WARS_DATA_MAPPING.md`](STAR_WARS_DATA_MAPPING.md) | `public/data/star-wars-*.json` |
-| Node icons | [`docs/ai/architecture.md`](docs/ai/architecture.md#icons) | inline SVG components in the owning `*Graph.tsx` |
+| Graph node appearance | [`docs/ai/architecture.md`](docs/ai/architecture.md#graphs) | SVG circles and `TYPE_CONFIG` in `src/components/StarWarsGraph.tsx` |
 | Source PDFs / reference material | — | `docs/reference/` |
 | Repo-wide conventions, licensing, model policy | [`.cursor/rules/rules.mdc`](.cursor/rules/rules.mdc) | — |
 

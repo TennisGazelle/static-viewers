@@ -6,7 +6,8 @@ A React + Vite single-page app hosting standalone visual explainers and explorat
 
 ## Pages
 
-- `/film-timelines` — interactive, spoiler-filled timeline maps for Primer, Harry Potter and the Prisoner of Azkaban, and Tenet
+- [`/film-timelines`](https://tennisgazelle.github.io/static-viewers/film-timelines/) — interactive, spoiler-filled timeline maps for Primer, Harry Potter and the Prisoner of Azkaban, and Tenet
+- [`/spin-ice`](https://tennisgazelle.github.io/static-viewers/spin-ice/) — an interactive spin-ice lattice and rule explorer
 - [`/color-atlas`](https://tennisgazelle.github.io/static-viewers/color-atlas) — named colors across mathematical color spaces
 - [`/star-wars-musical-themes`](https://tennisgazelle.github.io/static-viewers/star-wars-musical-themes)
 - [`/oppenheimer-plot-map`](https://tennisgazelle.github.io/static-viewers/oppenheimer-plot-map)
@@ -15,13 +16,26 @@ The home page (`/`) groups viewer cards, live projects, and repositories. Viewer
 
 Project intent is indexed in [`docs/ai/viewer-visions.md`](./docs/ai/viewer-visions.md). Color Atlas has a dedicated sourcing and product vision in [`docs/ai/color-atlas-vision.md`](./docs/ai/color-atlas-vision.md).
 
+## Development and checks
+
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run build
+node --test tests/film-timelines.test.mjs tests/share-cards.test.mjs
+node --test tests/spin-ice-model.test.mjs
+```
+
+Run the share-card test after the build: it checks generated files in `dist/`. The spin-ice test imports TypeScript directly and needs a Node version with native type stripping, such as Node 24. The deployment build uses Node 20. The current Pages deployment, fallback, and share metadata are described in [the architecture guide](docs/ai/architecture.md#routing).
+
 ## Star Wars musical-theme data
 
 The Star Wars viewer is being populated from Frank Lehman's **Complete Catalogue of the Musical Themes of Star Wars**, revised June 19, 2023.
 
 Canonical catalogue page: https://franklehman.com/starwars/
 
-The source PDF is intentionally treated as the authority for names, taxonomy, relationships, and analytical uncertainty. See [`STAR_WARS_DATA_MAPPING.md`](./STAR_WARS_DATA_MAPPING.md) for the page-by-page translation plan and the conventions future agents should follow when expanding the hardcoded data under `public/data/`.
+The source PDF is intentionally treated as the authority for names, taxonomy, relationships, and analytical uncertainty. See [`STAR_WARS_DATA_MAPPING.md`](./STAR_WARS_DATA_MAPPING.md) for the page-by-page translation plan and the conventions future agents should follow when expanding the JSON data under `public/data/`.
 
 The data is split into source-aligned JSON files rather than one giant graph fixture. The viewer currently merges the 62 parent Skywalker Saga leitmotif families, 80 explicit lettered/subcomponent nodes, all 116 numbered incidental motifs, every set-piece theme explicitly named in the catalogue's notable/sampling section, the complete lettered Battle of Hoth case study, and the catalogue's thematic-relationship section. The relationship data includes associative progression nodes, the confirmed/probable/speculative worked examples, the transformation taxonomy, and the ESB associative-tonality tables as structured metadata.
 

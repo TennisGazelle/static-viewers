@@ -847,10 +847,6 @@ select:focus-visible {
 .color-inspector-chip { height:80px; border:1px solid var(--color-border); }
 .color-inspector h2 { margin:14px 0 2px; }
 .color-inspector p { margin:6px 0; }
-.hue-wheel { display:grid; place-items:center; height:100%; min-height:620px; }
-.hue-wheel::before { content:''; width:min(60vw,480px); aspect-ratio:1; border-radius:50%; background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red); mask:radial-gradient(circle,transparent 0 34%,#000 35%); opacity:.9; }
-.hue-wheel > div { position:absolute; display:grid; text-align:center; }
-.hue-wheel span { color:var(--color-text-secondary); font-size:.8rem; }
 @media (max-width:800px) {
   .color-atlas-layout { grid-template-columns:1fr; }
   .color-atlas-sidebar { border-left:0; border-top:1px solid var(--color-border); }
