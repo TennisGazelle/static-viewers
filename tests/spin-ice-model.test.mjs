@@ -114,3 +114,17 @@ test('two independent pairs can annihilate in the same frame', () => {
   assert.equal(next.cells.filter((_,i)=>charge(next,i)!==0).length,0)
  }
 })
+
+
+test('XL and XXL lattice seeds preserve charge and a pair annihilates in one frame', () => {
+ const rule=compileRule(DEFAULT_RULE)
+ for (const size of [3,4]) {
+  const balanced=lattice(size)
+  assert.ok(balanced.cells.every((_,i)=>charge(balanced,i)===0))
+  assert.equal(evolve(balanced,rule,0.5),balanced)
+  const pair=loadPattern(size,'pair')
+  assert.equal(pair.cells.filter((_,i)=>charge(pair,i)!==0).length,2)
+  const next=evolve(pair,rule,0.5)
+  assert.equal(next.cells.filter((_,i)=>charge(next,i)!==0).length,0)
+ }
+})
