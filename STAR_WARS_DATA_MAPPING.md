@@ -1,5 +1,7 @@
 # Star Wars catalogue → graph JSON mapping
 
+← [Agent hub](./AGENTS.md) · [Graph architecture](./docs/ai/architecture.md#graphs)
+
 This viewer is being transcribed from Frank Lehman's **Complete Catalogue of the Musical Themes of Star Wars**, revised June 19, 2023. The graph data lives under `public/data/`.
 
 The goal is not to reinterpret the catalogue. The JSON should preserve Lehman's categories, labels, uncertainty, and distinctions so later UI work can choose how to display them.

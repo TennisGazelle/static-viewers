@@ -5,7 +5,7 @@ import {
   TemplateName,
   templateExtend,
 } from '@gitgraph/react'
-import { useCallback, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { GitgraphUserApi, BranchUserApi } from '@gitgraph/core'
 import type { ReactElement } from 'react'
 import type { ThemeMode } from '../theme'
@@ -210,16 +210,6 @@ function OppenheimerPlotMap({ theme }: OppenheimerPlotMapProps) {
     [settings, theme],
   )
 
-  const handleOptionsChange = useCallback(
-    (nextSettings: Partial<GraphSettings>) => {
-      setSettings((currentSettings) => ({
-        ...currentSettings,
-        ...nextSettings,
-      }))
-    },
-    [],
-  )
-
   return (
     <main className="viewer-page oppenheimer-page">
       <header className="viewer-hero">
@@ -266,11 +256,10 @@ function OppenheimerPlotMap({ theme }: OppenheimerPlotMapProps) {
           <select
             id="orientation"
             value={settings.orientation}
-            onChange={(event) =>
-              handleOptionsChange({
-                orientation: event.currentTarget.value as Orientation,
-              })
-            }
+            onChange={(event) => {
+              const orientation = event.currentTarget.value as Orientation
+              setSettings((currentSettings) => ({ ...currentSettings, orientation }))
+            }}
           >
             {Object.values(Orientation).map((option) => (
               <option key={option} value={option}>

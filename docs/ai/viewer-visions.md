@@ -1,5 +1,7 @@
 # Viewer visions
 
+← [Agent docs](./README.md) · [Architecture](./architecture.md)
+
 This file is the index for the intent behind each standalone viewer. Detailed source/mapping documents remain authoritative where they exist.
 
 ## Color Atlas
@@ -21,3 +23,11 @@ Detailed data/source vision: [STAR_WARS_DATA_MAPPING.md](../../STAR_WARS_DATA_MA
 A spatial aid for understanding the screenplay/film's deliberately non-linear chronology. It should make temporal structure easier to inspect without flattening the story into a conventional linear synopsis.
 
 The screenplay under [docs/reference](../reference/) is reference material. A dedicated source-to-view mapping document should be added when this viewer next receives substantial data work.
+
+## Spin ice
+
+An interactive, illustrative lattice for exploring spins, emergent charges, seeds and user-defined frame rules. The cellular automaton is a model for experimentation, not a physical dynamics simulation. See [Spin ice architecture](./architecture.md#spin-ice).
+
+## Film timelines
+
+An interactive, spoiler-filled view of character paths and time travel in Primer, Harry Potter and the Prisoner of Azkaban, and Tenet. The chronology is schematic and the private story atlas is not included. See [Film timelines architecture](./architecture.md#film-timelines).

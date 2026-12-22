@@ -28,9 +28,13 @@ function rgbToHsl([r8, g8, b8]: Point3): Point3 {
   return [hue / 360, saturation, light]
 }
 
+function srgbToLinear(v: number) {
+  const c = v / 255
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+}
+
 function rgbToXyz([r8,g8,b8]: Point3): Point3 {
-  const linear=(v:number)=>{const c=v/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4}
-  const r=linear(r8),g=linear(g8),b=linear(b8)
+  const r=srgbToLinear(r8),g=srgbToLinear(g8),b=srgbToLinear(b8)
   return [(.4124564*r+.3575761*g+.1804375*b)/.95047,(.2126729*r+.7151522*g+.072175*b),(.0193339*r+.119192*g+.9503041*b)/1.08883]
 }
 function xyzToLab([x,y,z]: Point3): Point3 {
@@ -42,11 +46,7 @@ function labToLch([l,aN,bN]: Point3): Point3 {
   return [l,Math.hypot(a,b)/181.02,((Math.atan2(b,a)*180/Math.PI+360)%360)/360]
 }
 function rgbToOklab([r8, g8, b8]: Point3): Point3 {
-  const linear = (v: number) => {
-    const c = v / 255
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
-  }
-  const r = linear(r8), g = linear(g8), b = linear(b8)
+  const r = srgbToLinear(r8), g = srgbToLinear(g8), b = srgbToLinear(b8)
   const l = Math.cbrt(0.4122214708*r + 0.5363325363*g + 0.0514459929*b)
   const m = Math.cbrt(0.2119034982*r + 0.6806995451*g + 0.1073969566*b)
   const s = Math.cbrt(0.0883024619*r + 0.2817188376*g + 0.6299787005*b)

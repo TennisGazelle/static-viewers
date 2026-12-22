@@ -1,5 +1,7 @@
 # Color Atlas vision
 
+← [Agent docs](./README.md) · [Color Atlas architecture](./architecture.md#color-atlas)
+
 ## Thesis
 
 Color Atlas asks a simple question: **how many words is this color worth?**
@@ -59,7 +61,7 @@ The goal is a catalog, not a claim that one naming system is authoritative.
 
 ## Bundled source manifest
 
-Runtime source membership lives in `public/data/color-names/manifest.json`. Large corpora are split into bounded JSON shards so changes remain reviewable and browser fetches can be cached independently. The viewer loads the manifest using Vite's `BASE_URL`, then merges shards in memory without erasing provenance.
+Runtime source membership lives in [`public/data/color-names/manifest.json`](../../public/data/color-names/manifest.json). Large corpora are split into bounded JSON shards so changes remain reviewable and browser fetches can be cached independently. The viewer loads the manifest using Vite's `BASE_URL`, then merges shards in memory without erasing provenance.
 
 Current bundled sources:
 - CSS Color 4 seed set: 12 records.
