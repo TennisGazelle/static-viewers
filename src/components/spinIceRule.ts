@@ -1,6 +1,6 @@
 export type RuleContext = { on: number; off: number; self: number; north: number; south: number; charged: number }
 type Predicate = (ctx: RuleContext) => boolean
-export const DEFAULT_RULE = 'when on == 2 or on == 3'
+export const DEFAULT_RULE = 'when charged > 0 and (on == 2 or on == 3)'
 const fields = ['on', 'off', 'self', 'north', 'south', 'charged'] as const
 
 // Parse a deliberately small expression language, without evaluating JavaScript.
