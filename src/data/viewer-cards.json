@@ -1,0 +1,7 @@
+[
+  {"slug":"film-timelines","label":"Film timelines","title":"Time Travel Story Visualizer","description":"Explore character paths and time travel in three films.","art":"timeline"},
+  {"slug":"spin-ice","label":"Spin ice","title":"Spin Ice Simulator","description":"Explore spins, charges, and patterns in a tetrahedral lattice.","art":"spin"},
+  {"slug":"color-atlas","label":"Color atlas","title":"Color Atlas","description":"Explore named colors in multiple color spaces.","art":"color"},
+  {"slug":"star-wars-musical-themes","label":"Star Wars musical themes","title":"Star Wars Musical Themes","description":"Explore the connections among themes in the Star Wars scores.","art":"music"},
+  {"slug":"oppenheimer-plot-map","label":"Oppenheimer plot map","title":"Oppenheimer Plot Map","description":"Follow the film's interleaved hearings and flashbacks.","art":"plot"}
+]

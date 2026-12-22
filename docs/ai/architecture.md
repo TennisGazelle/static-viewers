@@ -10,7 +10,7 @@
 | [`src/App.tsx`](../../src/App.tsx) | Route table and global theme control | Adding, removing, or renaming a page's route, or changing the app shell |
 | [`src/theme.ts`](../../src/theme.ts) | Light/dark preference initialization, application, and persistence | Changing theme behavior or storage |
 | [`src/components/ThemeToggle.tsx`](../../src/components/ThemeToggle.tsx) | Persistent light/dark toggle | Changing the theme control's behavior or label |
-| [`src/pages/Home.tsx`](../../src/pages/Home.tsx) | Landing page; groups static viewers, live projects and public repositories, with a support link in the footer | Adding a viewer page or updating project links |
+| [`src/pages/Home.tsx`](../../src/pages/Home.tsx) | Landing page; groups viewer, live-project and GitHub preview cards, with a support link in the footer | Adding a viewer page or updating project links |
 | [`src/pages/ColorAtlasPage.tsx`](../../src/pages/ColorAtlasPage.tsx) | Named-color space viewer shell | Color Atlas layout/copy |
 | [`src/components/ColorAtlas.tsx`](../../src/components/ColorAtlas.tsx) | Color-space visualization, filtering, and inspection | Color Atlas rendering/interactions |
 | [`public/data/color-names.json`](../../public/data/color-names.json) | Provenance-tagged named color records | Adding licensed/public color-name sources; follow [`color-atlas-vision.md`](./color-atlas-vision.md) source policy |
@@ -71,3 +71,11 @@ The line, cross, ring, glider-inspired, and generator-inspired seeds choose dist
 ## Film timelines
 
 `/film-timelines` offers the Primer, Prisoner of Azkaban, and Tenet reconstructions. `FilmTimelines.tsx` provides the film selector; `TimelineGraph.tsx` and `transitRoutes.ts` are adapted from the original Can You Hear Me causality atlas, using deterministic React/SVG positions rather than a force layout. Each `public/data/{primer,azkaban,tenet}.json` supplies its own character colors, lane assignments, events, paths, annotations and jump points. Path arrows follow personal time; reverse and causal paths are dashed or dotted. Map dates and spacing are schematic. JSON is fetched using Vite's base URL. Styles and the SIL OFL Jost fonts are scoped to this page. The page and SVG use light/dark theme tokens, including route color contrast and map backgrounds. On narrow screens, character filters, the key and jump links are grouped behind the Filters & navigation control, while the map remains horizontally scrollable at a readable size. Primer's novel-specific bridge and private story data are excluded.
+
+## Project cards and sharing
+
+`src/data/viewer-cards.json` supplies the viewer titles, routes, descriptions and artwork type used by the homepage, image generator and share-page build. `scripts/make_cards.py` adapts the Cairo-based 1200×630 generator from HexNets; install `scripts/requirements-cards.txt`, then run `npm run cards:generate`. It writes the static viewer and home images to `public/cards/`. HexNets uses its existing project card; the other external projects have blank image areas unless an image is explicitly supplied, and GitHub repositories use GitHub's social-preview images. Failed external images leave an empty card image area.
+
+`npm run build` invokes `scripts/build_share_pages.mjs` after Vite to create static HTML under each viewer route, including absolute Open Graph and Twitter image URLs. These files load the same SPA and allow GitHub Pages and link-preview crawlers to serve route-specific metadata. The existing 404 fallback remains for other paths. Run `node --test tests/share-cards.test.mjs` after the build to check metadata and image dimensions.
+
+Possible future artwork for blank external cards: Kroutt Bingo could use a bingo grid and dauber; Solve for X could use an equation and puzzle tiles; Piggy Bank could show a pig silhouette and NFC waves; Cookie Jar could use a cookie jar with browser data icons. These are ideas, not existing project artwork.

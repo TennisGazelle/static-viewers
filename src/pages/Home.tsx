@@ -1,43 +1,64 @@
 import { Link } from 'react-router-dom'
+import viewerCards from '../data/viewer-cards.json'
+
+type Project = { title: string; href: string; image?: string; description?: string }
+
+const liveProjects: Project[] = [
+  { title: 'HexNets', href: 'https://hexnets.tennisgazelle.com', image: `${import.meta.env.BASE_URL}cards/hexnets.png`, description: 'Neural network research and experiments' },
+  { title: 'Kroutt Bingo', href: 'https://kroutt.com', description: 'Bingo night dashboard' },
+  { title: 'Solve for X', href: 'https://solver-x.com', description: 'Daily math puzzles' },
+  { title: 'Piggy Bank', href: 'https://piggybank.tennisgazelle.com', description: 'NFC tap-to-save prototype' },
+  { title: "What's in My Cookie Jar?", href: 'https://www.whatsinmycookiejar.com', description: 'Explore browser cookies' },
+]
+
+const repositories: Project[] = [
+  { title: 'CUDA Capsule Networks', href: 'https://github.com/TennisGazelle/CUDA-CapsuleNetwork-Methods', image: 'https://opengraph.githubassets.com/1/TennisGazelle/CUDA-CapsuleNetwork-Methods' },
+  { title: 'AI Skills', href: 'https://github.com/TennisGazelle/ai-skills', image: 'https://opengraph.githubassets.com/1/TennisGazelle/ai-skills' },
+  { title: 'Grazing Buck', href: 'https://github.com/TennisGazelle/grazing-buck', image: 'https://opengraph.githubassets.com/1/TennisGazelle/grazing-buck' },
+  { title: "Avaler's Adventure", href: 'https://github.com/TennisGazelle/Avalers-Adventure', image: 'https://opengraph.githubassets.com/1/TennisGazelle/Avalers-Adventure' },
+]
+
+function CardContent({ title, description, image, external = false }: Project & { external?: boolean }) {
+  return <>
+    <div className="project-card-image">
+      {image && <img src={image} alt="" loading="lazy" onError={event => { event.currentTarget.style.visibility = 'hidden' }} />}
+    </div>
+    <div className="project-card-body">
+      <div className="project-card-title"><span>{title}</span><span aria-hidden="true">{external ? '↗' : '→'}</span></div>
+      {description && <p>{description}</p>}
+    </div>
+  </>
+}
 
 function Home() {
   return (
     <main className="home-page">
       <header className="home-header">
-        <p className="eyebrow">Tennis Gazelle</p>
         <h1>Static viewers</h1>
-        <p>Small, interactive maps for stories, scores, and strange structures.</p>
+        <p>Interactive visualizations and other projects.</p>
       </header>
 
       <section className="home-section" aria-labelledby="static-viewers-heading">
         <h2 id="static-viewers-heading">Static viewers</h2>
-        <nav className="viewer-list" aria-label="Static viewers">
-          <Link to="/film-timelines"><span>Film timelines</span><span aria-hidden="true">&rarr;</span></Link>
-          <Link to="/spin-ice"><span>Spin ice</span><span aria-hidden="true">&rarr;</span></Link>
-          <Link to="/color-atlas"><span>Color atlas</span><span aria-hidden="true">&rarr;</span></Link>
-          <Link to="/star-wars-musical-themes"><span>Star Wars musical themes</span><span aria-hidden="true">&rarr;</span></Link>
-          <Link to="/oppenheimer-plot-map"><span>Oppenheimer plot map</span><span aria-hidden="true">&rarr;</span></Link>
+        <nav className="project-grid" aria-label="Static viewers">
+          {viewerCards.map(card => {
+            const project = { title: card.label, href: `/${card.slug}`, description: card.description, image: `${import.meta.env.BASE_URL}cards/${card.slug}.png` }
+            return <Link className="project-card" to={project.href} key={card.slug}><CardContent {...project} /></Link>
+          })}
         </nav>
       </section>
 
       <section className="home-section" aria-labelledby="live-projects-heading">
         <h2 id="live-projects-heading">Live projects</h2>
-        <nav className="viewer-list" aria-label="Live projects">
-          <a href="https://hexnets.tennisgazelle.com" target="_blank" rel="noreferrer"><span>HexNets</span><span aria-hidden="true">↗</span></a>
-          <a href="https://kroutt.com" target="_blank" rel="noreferrer"><span>Kroutt Bingo</span><span aria-hidden="true">↗</span></a>
-          <a href="https://solver-x.com" target="_blank" rel="noreferrer"><span>Solve for X</span><span aria-hidden="true">↗</span></a>
-          <a href="https://piggybank.tennisgazelle.com" target="_blank" rel="noreferrer"><span>Piggy Bank</span><span aria-hidden="true">↗</span></a>
-          <a href="https://www.whatsinmycookiejar.com" target="_blank" rel="noreferrer"><span>What's in My Cookie Jar?</span><span aria-hidden="true">↗</span></a>
+        <nav className="project-grid" aria-label="Live projects">
+          {liveProjects.map(project => <a className="project-card" href={project.href} key={project.href} target="_blank" rel="noreferrer"><CardContent {...project} external /></a>)}
         </nav>
       </section>
 
       <section className="home-section" aria-labelledby="repos-heading">
         <h2 id="repos-heading">Repos</h2>
-        <nav className="viewer-list" aria-label="Project repositories">
-          <a href="https://github.com/TennisGazelle/CUDA-CapsuleNetwork-Methods" target="_blank" rel="noreferrer"><span>CUDA Capsule Networks</span><span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/TennisGazelle/ai-skills" target="_blank" rel="noreferrer"><span>AI Skills</span><span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/TennisGazelle/grazing-buck" target="_blank" rel="noreferrer"><span>Grazing Buck</span><span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/TennisGazelle/Avalers-Adventure" target="_blank" rel="noreferrer"><span>Avaler's Adventure</span><span aria-hidden="true">↗</span></a>
+        <nav className="project-grid" aria-label="Project repositories">
+          {repositories.map(project => <a className="project-card" href={project.href} key={project.href} target="_blank" rel="noreferrer"><CardContent {...project} external /></a>)}
         </nav>
       </section>
 
