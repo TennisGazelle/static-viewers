@@ -41,3 +41,14 @@ test('rule language parses conditions without executing code', () => {
  assert.equal(compileRule('when self == 0 or on == 2 and off == 4')(ctx),true)
  for(const bad of ['', 'on = 2', 'window.alert(1)', 'on == 2 or', '(on == 2', 'on == -1', 'on == 2; self == 1']) assert.throws(()=>compileRule(bad))
 })
+
+test('default rule leaves balanced ice unchanged and responds to a pair', () => {
+ const rule=compileRule(DEFAULT_RULE)
+ for(const size of [1,2]) {
+  const blank=lattice(size)
+  const ids=blank.spins.map((spin,i)=>spin.cells.length===2?i:-1).filter(i=>i>=0)
+  for(let i=0;i<ids.length;i++) assert.equal(evolve(blank,rule,(i+0.5)/ids.length),blank)
+  const pair=loadPattern(size,'pair')
+  assert.ok(ids.some(id=>rule(neighborhood(pair,id))), 'existing charges can trigger the default rule')
+ }
+})
