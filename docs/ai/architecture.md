@@ -79,3 +79,5 @@ The line, cross, ring, glider-inspired, and generator-inspired seeds choose dist
 `npm run build` invokes `scripts/build_share_pages.mjs` after Vite to create static HTML under each viewer route, including absolute Open Graph and Twitter image URLs. These files load the same SPA and allow GitHub Pages and link-preview crawlers to serve route-specific metadata. The existing 404 fallback remains for other paths. Run `node --test tests/share-cards.test.mjs` after the build to check metadata and image dimensions.
 
 Possible future artwork for blank external cards: Kroutt Bingo could use a bingo grid and dauber; Solve for X could use an equation and puzzle tiles; Piggy Bank could show a pig silhouette and NFC waves; Cookie Jar could use a cookie jar with browser data icons. These are ideas, not existing project artwork.
+
+The Spin Ice toolbar exposes the seed selector, playback, zoom, and a reset that restores the exact loaded seed, including a random seed, without resetting the rule or camera. Supporting controls are arranged in responsive panels below the canvas. Keyboard navigation ignores editable fields.
