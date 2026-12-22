@@ -8,7 +8,9 @@
         "../color-names.json"
       ],
       "license": "W3C specification data / seed set",
-      "records": 12
+      "records": 12,
+      "description": "A named-color entry from the CSS Color 4 seed set.",
+      "sourceUrl": "https://www.w3.org/TR/css-color-4/#named-colors"
     },
     {
       "id": "color-name-list",
@@ -25,7 +27,9 @@
       ],
       "license": "MIT",
       "records": 31918,
-      "attribution": "meodai/color-names"
+      "attribution": "meodai/color-names",
+      "description": "An entry from the Color Name List, a collection of named colors maintained by meodai and contributors.",
+      "sourceUrl": "https://github.com/meodai/color-names"
     },
     {
       "id": "xkcd-color-survey",
@@ -35,7 +39,10 @@
       ],
       "license": "Bundled via MIT-licensed meodai/color-name-lists dataset",
       "records": 949,
-      "attribution": "XKCD color survey / meodai color-name-lists"
+      "attribution": "XKCD color survey / meodai color-name-lists",
+      "description": "A color name from the xkcd color survey, bundled through the meodai color-name-lists dataset.",
+      "sourceUrl": "https://xkcd.com/color/rgb/",
+      "datasetUrl": "https://github.com/meodai/color-name-lists"
     }
   ]
 }

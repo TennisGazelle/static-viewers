@@ -1,13 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-type NamedColor = {
-  id: string
-  name: string
-  source: string
-  originalSpace: 'sRGB'
-  rgb: [number, number, number]
-  hex: string
-}
+import ColorDetails, { type CatalogSource, type NamedColor } from './ColorDetails'
+import { DAY_MS, dailyColorIndex, randomColorIndex } from './colorDiscovery'
 
 type Space = 'rgb' | 'hsl' | 'xyz' | 'lab' | 'lch' | 'oklab' | 'oklch'
 
@@ -71,30 +65,70 @@ function coordinates(color: NamedColor, space: Space): Point3 {
 
 function ColorAtlas() {
   const [colors, setColors] = useState<NamedColor[]>([])
+  const [loadError, setLoadError] = useState('')
+  const [day, setDay] = useState(() => Math.floor(Date.now() / DAY_MS))
+  const [detailsOpen, setDetailsOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState<NamedColor | null>(null)
+  const [manualSelection, setSelected] = useState<NamedColor | null>(null)
   const [space, setSpace] = useState<Space>('rgb')
   const [rotation, setRotation] = useState({ x: -0.35, y: 0.65 })
   const [hovered, setHovered] = useState<{ color: NamedColor; x: number; y: number } | null>(null)
   const hitRef = useRef<{color:NamedColor;x:number;y:number;r:number}[]>([])
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const sceneRef = useRef<{ image: HTMLCanvasElement; visible: NamedColor[]; space: Space; rotation: { x: number; y: number }; width: number; height: number; ratio: number } | null>(null)
   const dragRef = useRef<{ x: number; y: number; rx: number; ry: number } | null>(null)
 
   useEffect(() => {
-    const base = import.meta.env.BASE_URL
-    fetch(`${base}data/color-names/manifest.json`)
-      .then((r) => r.json())
-      .then(async (manifest: { sources: { files: string[] }[] }) => {
-        const files = manifest.sources.flatMap((source) => source.files)
-        const shards = await Promise.all(files.map((file) => {
-          const path = file.startsWith('../')
-            ? `${base}data/${file.slice(3)}`
-            : `${base}data/color-names/${file}`
-          return fetch(path).then((r) => r.json() as Promise<NamedColor[]>)
-        }))
-        setColors(shards.flat())
-      })
+    let timer: number
+    const updateDay = () => {
+      const now = Date.now()
+      setDay(Math.floor(now / DAY_MS))
+      window.clearTimeout(timer)
+      timer = window.setTimeout(updateDay, DAY_MS - (now % DAY_MS) + 25)
+    }
+    updateDay()
+    document.addEventListener('visibilitychange', updateDay)
+    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', updateDay) }
   }, [])
+
+  useEffect(() => {
+    const base = import.meta.env.BASE_URL
+    const controller = new AbortController()
+    const getJson = async (path: string) => {
+      const response = await fetch(path, { signal: controller.signal })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      return response.json()
+    }
+    getJson(`${base}data/color-names/manifest.json`)
+      .then(async (manifest: { sources: CatalogSource[] }) => {
+        const shards = await Promise.all(manifest.sources.flatMap(catalog => catalog.files.map(async file => {
+          const path = file.startsWith('../') ? `${base}data/${file.slice(3)}` : `${base}data/color-names/${file}`
+          const records = await getJson(path) as Omit<NamedColor, 'catalog'>[]
+          return records.map(record => ({ ...record, catalog }))
+        })))
+        if (!controller.signal.aborted) setColors(shards.flat())
+      })
+      .catch(() => { if (!controller.signal.aborted) setLoadError('Unable to load the color catalog. Please refresh to try again.') })
+    return () => controller.abort()
+  }, [])
+
+  const daily = colors[dailyColorIndex(colors.length, day)]
+  const selected = manualSelection ?? daily ?? null
+  const matchingNames = useMemo(() => selected
+    ? colors.filter(color => color.id !== selected.id && color.hex.toLowerCase() === selected.hex.toLowerCase())
+    : [], [colors, selected])
+  const showColor = (color: NamedColor) => { setSelected(color); setDetailsOpen(true) }
+  const showRandom = () => {
+    const index = randomColorIndex(colors.length, colors.findIndex(color => color.id === selected?.id))
+    if (index >= 0) showColor(colors[index])
+  }
+  const viewOnCanvas = () => {
+    setDetailsOpen(false)
+    requestAnimationFrame(() => {
+      canvasRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' })
+      canvasRef.current?.focus({ preventScroll: true })
+    })
+  }
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase()
@@ -126,19 +160,42 @@ function ColorAtlas() {
       return {x:width/2+x*scale*perspective,y:height/2-y*scale*perspective,z,perspective}
     }
 
-    const corners: Point3[]=[[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]]
-    const edges=[[0,1],[0,2],[0,3],[1,4],[1,5],[2,4],[2,6],[3,5],[3,6],[4,7],[5,7],[6,7]]
-    context.strokeStyle='rgba(128,128,128,.45)'; context.lineWidth=1
-    edges.forEach(([a,b])=>{const p=project(corners[a]),q=project(corners[b]);context.beginPath();context.moveTo(p.x,p.y);context.lineTo(q.x,q.y);context.stroke()})
-
-    const points=visible.map((color)=>({color,p:project(coordinates(color,space))})).sort((a,b)=>a.p.z-b.p.z)
-    hitRef.current=points.map(({color,p})=>({color,x:p.x,y:p.y,r:12}))
-    points.forEach(({color,p})=>{
-      const active=selected?.id===color.id
-      context.beginPath();context.arc(p.x,p.y,(active?8:5)*p.perspective*1.7,0,Math.PI*2)
-      context.fillStyle=color.hex;context.fill();context.strokeStyle='rgba(255,255,255,.85)';context.stroke()
-      if(active){context.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--color-text-primary');context.font='12px system-ui';context.fillText(color.name,p.x+9,p.y-7)}
-    })
+    let scene = sceneRef.current
+    if (!scene || scene.visible !== visible || scene.space !== space || scene.rotation !== rotation || scene.width !== width || scene.height !== height || scene.ratio !== ratio) {
+      const image = document.createElement('canvas')
+      image.width = width * ratio; image.height = height * ratio
+      const layer = image.getContext('2d')
+      if (!layer) return
+      layer.scale(ratio, ratio)
+      const corners: Point3[]=[[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]]
+      const edges=[[0,1],[0,2],[0,3],[1,4],[1,5],[2,4],[2,6],[3,5],[3,6],[4,7],[5,7],[6,7]]
+      layer.strokeStyle='rgba(128,128,128,.45)'; layer.lineWidth=1
+      edges.forEach(([a,b])=>{const p=project(corners[a]),q=project(corners[b]);layer.beginPath();layer.moveTo(p.x,p.y);layer.lineTo(q.x,q.y);layer.stroke()})
+      const points=visible.map((color)=>({color,p:project(coordinates(color,space))})).sort((a,b)=>a.p.z-b.p.z)
+      hitRef.current=points.map(({color,p})=>({color,x:p.x,y:p.y,r:12}))
+      points.forEach(({color,p})=>{
+        layer.beginPath();layer.arc(p.x,p.y,5*p.perspective*1.7,0,Math.PI*2)
+        layer.fillStyle=color.hex;layer.fill();layer.strokeStyle='rgba(255,255,255,.85)';layer.stroke()
+      })
+      scene = { image, visible, space, rotation, width, height, ratio }
+      sceneRef.current = scene
+    }
+    // Reuse the unchanged scene when only the selected color changes.
+    context.drawImage(scene.image, 0, 0, width, height)
+    // Draw the selection last so it remains visible through dense or filtered points.
+    if (selected) {
+      const point=project(coordinates(selected,space))
+      context.beginPath();context.arc(point.x,point.y,12,0,Math.PI*2)
+      context.strokeStyle='#000';context.lineWidth=5;context.stroke()
+      context.strokeStyle='#fff';context.lineWidth=2;context.stroke()
+      context.beginPath();context.arc(point.x,point.y,6,0,Math.PI*2)
+      context.fillStyle=selected.hex;context.fill()
+      context.font='bold 14px system-ui'
+      const labelX=Math.max(2,Math.min(point.x+17,width-context.measureText(selected.name).width-3))
+      const labelY=Math.max(16,point.y-12)
+      context.lineWidth=4;context.strokeStyle='#000';context.strokeText(selected.name,labelX,labelY)
+      context.fillStyle='#fff';context.fillText(selected.name,labelX,labelY)
+    }
   }, [visible, selected, space, rotation])
 
   const pointerDown=(event:React.PointerEvent<HTMLCanvasElement>)=>{
@@ -158,6 +215,11 @@ function ColorAtlas() {
 
   return (
     <section className="color-atlas">
+      <section className="color-discovery" aria-labelledby="daily-color-heading">
+        <div className="color-discovery-copy"><h2 id="daily-color-heading">Color name of the day</h2><p>One catalog entry each day · changes at midnight UTC</p></div>
+        {loadError ? <p role="alert">{loadError}</p> : daily ? <button type="button" className="daily-color" onClick={() => showColor(daily)}><span className="daily-color-swatch" style={{background:daily.hex}}/><span><strong>{daily.name}</strong><small>{daily.catalog.label} · {daily.hex}</small></span><span aria-hidden="true">→</span></button> : <p role="status">Loading colors…</p>}
+        <button type="button" className="random-color-button" onClick={showRandom} disabled={!colors.length}>Random color</button>
+      </section>
       <div className="color-atlas-toolbar">
         <div className="color-atlas-tabs" aria-label="Color-space view">
           {(['rgb','hsl','xyz','lab','lch','oklab','oklch'] as Space[]).map((mode)=><button key={mode} className={space===mode?'active':''} onClick={()=>setSpace(mode)}>{mode==='rgb'?'RGB':mode.toUpperCase()}</button>)}
@@ -166,7 +228,7 @@ function ColorAtlas() {
       </div>
       <div className="color-atlas-layout">
         <div className="color-atlas-stage">
-          <canvas ref={canvasRef} aria-label={"Interactive three-dimensional "+space.toUpperCase()+" color space. Drag to rotate."} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={()=>dragRef.current=null} onPointerCancel={()=>dragRef.current=null} />
+          <canvas ref={canvasRef} tabIndex={0} aria-label={"Interactive three-dimensional "+space.toUpperCase()+" color space. Drag to rotate."+(selected ? ` ${selected.name} is highlighted.` : '')} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={()=>dragRef.current=null} onPointerCancel={()=>dragRef.current=null} />
           {hovered&&<div className="color-tooltip" style={{left:hovered.x+18,top:hovered.y+18}}>
             <span className="color-tooltip-swatch" style={{background:hovered.color.hex}}/>
             <strong>{hovered.color.name}</strong><code>{hovered.color.hex}</code>
@@ -179,9 +241,10 @@ function ColorAtlas() {
           <p className="eyebrow">{visible.length} named points</p>
           <div className="color-name-list">{visible.slice(0,250).map((color)=><button key={color.id} onClick={()=>setSelected(color)}><span className="color-swatch" style={{background:color.hex}}/><span><strong>{color.name}</strong><small>{color.hex} · {color.source}</small></span></button>)}</div>
           {visible.length>250&&<small className="color-list-limit">Showing the first 250 matches. Search to narrow the atlas.</small>}
-          {selected&&<div className="color-inspector"><div className="color-inspector-chip" style={{background:selected.hex}}/><h2>{selected.name}</h2><code>{selected.hex}</code><p>RGB {selected.rgb.join(' · ')}</p><p>{space.toUpperCase()} {coordinates(selected,space).map((v)=>v.toFixed(3)).join(' · ')}</p><small>Defined by {selected.source} in {selected.originalSpace}.</small></div>}
+          {selected&&<div className="color-inspector"><div className="color-inspector-chip" style={{background:selected.hex}}/><h2>{selected.name}</h2><code>{selected.hex}</code><p>RGB {selected.rgb.join(' · ')}</p><p>{space.toUpperCase()} {coordinates(selected,space).map((v)=>v.toFixed(3)).join(' · ')}</p><small>Catalog: {selected.catalog.label} · {selected.originalSpace}</small>{query.trim() && !visible.some(color => color.id === selected.id) && <p>Selected color is highlighted outside the current search.</p>}<button type="button" className="color-inspector-details" onClick={() => setDetailsOpen(true)}>View details</button></div>}
         </aside>
       </div>
+      {detailsOpen && selected && <ColorDetails color={selected} matchingNames={matchingNames} hsl={rgbToHsl(selected.rgb)} space={space} projected={coordinates(selected,space)} onClose={() => setDetailsOpen(false)} onRandom={showRandom} onView={viewOnCanvas} />}
     </section>
   )
 }

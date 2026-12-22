@@ -867,3 +867,75 @@ select:focus-visible {
 .color-tooltip code { color:var(--color-text-secondary); font-size:.78rem; }
 .color-tooltip span { margin-top:5px; font-size:.75rem; }
 .color-tooltip small { color:var(--color-text-secondary); font-size:.7rem; }
+
+/* Daily color discovery and accessible detail dialog. */
+.color-discovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+.color-discovery-copy { flex: 1 1 220px; }
+.color-discovery h2 { margin: 0; font-size: 1.2rem; }
+.color-discovery p { margin: 4px 0 0; color: var(--color-text-secondary); font-size: .85rem; }
+.daily-color { display: flex; flex: 1 1 270px; align-items: center; gap: 12px; min-width: 0; padding: 9px 12px; text-align: left; }
+.daily-color > span:nth-child(2) { display: grid; min-width: 0; flex: 1; }
+.daily-color strong { overflow-wrap: anywhere; }
+.daily-color small { color: var(--color-text-secondary); }
+.daily-color-swatch { width: 44px; height: 44px; flex: none; border: 1px solid var(--color-border); border-radius: 5px; }
+.daily-color, .random-color-button, .color-inspector-details, .color-details button {
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-soft);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font: inherit;
+}
+.daily-color:hover, .random-color-button:hover, .color-inspector-details:hover, .color-details button:hover { border-color: var(--color-brand); }
+.random-color-button, .color-inspector-details { padding: 9px 14px; }
+.random-color-button:disabled { cursor: not-allowed; opacity: .6; }
+.color-inspector-details { display: block; margin-top: 14px; }
+.color-details {
+  width: min(680px, calc(100% - 28px));
+  max-height: min(90dvh, 900px);
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+.color-details::backdrop { background: rgba(0, 0, 0, .72); }
+.color-details-inner { display: flex; flex-direction: column; max-height: min(90dvh, 900px); padding: clamp(18px, 4vw, 30px); }
+.color-details-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+.color-details-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.color-details-header h2 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.15; overflow-wrap: anywhere; }
+.color-details-kicker { margin: 0 0 5px; color: var(--color-text-secondary); font-size: .85rem; }
+.color-details .color-details-close { width: 44px; flex: none; padding: 0; font-size: 1.6rem; line-height: 1; }
+.color-details-swatch { height: clamp(110px, 22vw, 170px); margin: 20px 0; border: 1px solid var(--color-border); border-radius: 6px; }
+.color-details-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.color-details dl { margin: 0; }
+.color-details dt { color: var(--color-text-secondary); font-size: .78rem; font-weight: 700; }
+.color-details dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.color-details-source, .color-details-matches { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-border); }
+.color-details h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.color-details-source > p, .color-details-matches p { margin: 0 0 12px; }
+.color-details-source dl { display: grid; gap: 10px; }
+.color-details-note { color: var(--color-text-secondary); font-size: .84rem; }
+.color-details-source .color-details-note { margin: 14px 0 8px; }
+.color-details-links a { color: var(--color-brand-strong); font-weight: 700; }
+.color-details-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--color-border); }
+.color-details-actions button { padding: 9px 14px; }
+@media (max-width: 600px) {
+  .color-discovery { align-items: stretch; gap: 10px; padding: 16px; }
+  .color-discovery-copy, .daily-color { flex-basis: 100%; }
+  .random-color-button { width: 100%; }
+  .color-details-actions button { flex: 1 1 160px; }
+}
