@@ -226,7 +226,6 @@ function OppenheimerPlotMap({ theme }: OppenheimerPlotMapProps) {
         <Link className="back-link" to="/">
           &larr; Static viewers
         </Link>
-        <p className="eyebrow">Nolan screenplay · fission / fusion timelines</p>
         <h1>Oppenheimer plot map</h1>
         <p className="viewer-deck">
           A git-style map of the film&apos;s interleaved hearings and flashbacks.

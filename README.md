@@ -11,7 +11,7 @@ A React + Vite single-page app hosting standalone visual explainers and explorat
 - [`/star-wars-musical-themes`](https://tennisgazelle.github.io/static-viewers/star-wars-musical-themes)
 - [`/oppenheimer-plot-map`](https://tennisgazelle.github.io/static-viewers/oppenheimer-plot-map)
 
-The home page (`/`) is the gallery/index for all viewers.
+The home page (`/`) groups viewer cards, live projects, and repositories. Viewer share images can be regenerated with `npm run cards:generate` after installing `scripts/requirements-cards.txt`; see [the card guide](docs/ai/architecture.md#project-cards-and-sharing).
 
 Project intent is indexed in [`docs/ai/viewer-visions.md`](./docs/ai/viewer-visions.md). Color Atlas has a dedicated sourcing and product vision in [`docs/ai/color-atlas-vision.md`](./docs/ai/color-atlas-vision.md).
 

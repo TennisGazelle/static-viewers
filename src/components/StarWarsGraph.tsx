@@ -683,12 +683,11 @@ function StarWarsGraph() {
         <Link className="back-link" to="/">
           &larr; Static viewers
         </Link>
-        <p className="eyebrow">After Frank Lehman · Complete Catalogue · 2023 revision</p>
-        <h1>The musical galaxy, connected</h1>
+        <h1>Star Wars Musical Themes</h1>
         <p className="viewer-deck">
-          An interactive homage to Frank Lehman&apos;s Complete Catalogue of the Musical
-          Themes of Star Wars — his names, taxonomy, and analytical uncertainty, mapped
-          so you can explore the scores the way he catalogued them.
+          Explore the themes in Frank Lehman&apos;s Complete Catalogue of the Musical
+          Themes of Star Wars (2023 revision), including its names, taxonomy, and
+          analytical uncertainty.
         </p>
       </header>
 

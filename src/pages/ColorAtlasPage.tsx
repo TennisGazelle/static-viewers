@@ -6,10 +6,8 @@ function ColorAtlasPage() {
     <main className="viewer-page color-atlas-page">
       <header className="viewer-hero color-atlas-hero">
         <Link className="back-link" to="/">← All viewers</Link>
-        <p className="eyebrow">Named color space</p>
         <h1>Color Atlas</h1>
-        <p className="viewer-deck">Every name humans gave the spectrum.</p>
-        <p className="color-atlas-question">How many words is this color worth?</p>
+        <p className="viewer-deck">Explore named colors in multiple color spaces.</p>
       </header>
       <ColorAtlas />
     </main>
