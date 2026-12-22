@@ -83,3 +83,34 @@ test('default flip only moves or annihilates and preserves charge', () => {
   }
  }
 })
+
+test('a full frame annihilates a neighboring pair for every ordering', () => {
+ const rule=compileRule(DEFAULT_RULE)
+ for(const size of [1,2]) for(const choice of [0,0.25,0.5,0.75,0.999]) {
+  const before=loadPattern(size,'pair')
+  const after=evolve(before,rule,choice)
+  assert.equal(after.cells.filter((_,i)=>charge(after,i)!==0).length,0)
+ }
+})
+
+test('a frame evaluates every interior spin and prevents conflicting flips', () => {
+ for(const size of [1,2]) {
+  const model=lattice(size)
+  let evaluated=0
+  const next=evolve(model,()=>{evaluated++;return true},0.5)
+  assert.equal(evaluated,model.spins.filter(s=>s.cells.length===2).length)
+  const flipped=model.spins.map((s,i)=>s.sign!==next.spins[i].sign?i:-1).filter(i=>i>=0)
+  assert.ok(flipped.length>1)
+  const touched=flipped.flatMap(i=>model.spins[i].cells)
+  assert.equal(new Set(touched).size,touched.length)
+ }
+})
+
+test('two independent pairs can annihilate in the same frame', () => {
+ const rule=compileRule(DEFAULT_RULE)
+ for(const size of [1,2]) {
+  const before=loadPattern(size,'two-pairs')
+  const next=evolve(before,rule,0.5)
+  assert.equal(next.cells.filter((_,i)=>charge(next,i)!==0).length,0)
+ }
+})

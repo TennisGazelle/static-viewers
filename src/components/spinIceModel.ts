@@ -60,7 +60,7 @@ export function neighborhood(model: Model, id: number): RuleContext {
  const on=[...neighbors].filter(i=>model.spins[i].sign>0).length
  const charges=spin.cells.map(i=>charge(model,i))
  const north=charges.filter(q=>q>0).length, south=charges.filter(q=>q<0).length
- const next=flipSpin(model,id), after=spin.cells.map(i=>charge(next,i))
+ const after=spin.cells.map((i,index)=>charges[index]-spin.sign*(model.cells[i].a?1:-1))
  const empty=charges.every(q=>q===0), single=charges.filter(q=>q!==0).length===1
  const opposite=charges.length===2 && charges[0]*charges[1]<0
  const same=charges.length===2 && charges[0]*charges[1]>0
@@ -68,10 +68,22 @@ export function neighborhood(model: Model, id: number): RuleContext {
  const moves_charge=single && after.filter(q=>q!==0).length===1 && after[0]===charges[1] && after[1]===charges[0]
  return {on,off:neighbors.size-on,self:spin.sign>0?1:0,north,south,charged:north+south,empty,single,opposite,same,annihilates,moves_charge}
 }
-// One asynchronous update; fixed boundary spins avoid silently changing net cluster charge.
+// Evaluate every interior spin against the same snapshot. Apply non-conflicting flips together.
 export function evolve(model: Model, rule: (ctx: RuleContext)=>boolean, choose: number): Model {
- const candidates=model.spins.map((s,i)=>s.cells.length===2?i:-1).filter(i=>i>=0)
- if(!candidates.length)return model
- const id=candidates[Math.max(0,Math.min(candidates.length-1,Math.floor(choose*candidates.length)))]
- return rule(neighborhood(model,id))?flipSpin(model,id):model
+ const proposals=model.spins.flatMap((spin,id)=>{
+  if(spin.cells.length!==2)return []
+  const ctx=neighborhood(model,id)
+  return rule(ctx)?[{id,cells:spin.cells,annihilates:ctx.annihilates}]:[]
+ })
+ if(!proposals.length)return model
+ // Rotate the candidates to vary ties across frames; annihilations always go first.
+ const offset=Math.max(0,Math.min(proposals.length-1,Math.floor(choose*proposals.length)))
+ const rotated=[...proposals.slice(offset),...proposals.slice(0,offset)]
+ const ordered=[...rotated.filter(p=>p.annihilates),...rotated.filter(p=>!p.annihilates)]
+ const used=new Set<number>(), flips=new Set<number>()
+ for(const proposal of ordered){
+  if(proposal.cells.some(cell=>used.has(cell)))continue
+  proposal.cells.forEach(cell=>used.add(cell));flips.add(proposal.id)
+ }
+ return {...model,spins:model.spins.map((spin,id)=>flips.has(id)?{...spin,sign:-spin.sign}:spin)}
 }
