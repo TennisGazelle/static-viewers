@@ -1,7 +1,7 @@
 import test from 'node:test'
 import { compileRule, DEFAULT_RULE, DEFAULT_ACTIONS, ruleFromActions } from '../src/components/spinIceRule.ts'
 import assert from 'node:assert/strict'
-import { lattice, loadPattern, charge, flipSpin, evolve, neighborhood } from '../src/components/spinIceModel.ts'
+import { TRACK, lattice, loadPattern, charge, clockStep, flipCost, flipSpin, evolve, metropolisSweep, neighborhood } from '../src/components/spinIceModel.ts'
 
 for (const size of [1, 2]) {
   test(`spin ice presets and conservation, size ${size}`, () => {
@@ -129,22 +129,54 @@ test('XL and XXL lattice seeds preserve charge and a pair annihilates in one fra
  }
 })
 
-test('Life-inspired seeds flip distinct shared spins and preserve charge', () => {
- const seeds = [['line',4], ['cross',5], ['ring',6], ['glider-spark',5], ['gun-spark',8]]
- const rule = compileRule(DEFAULT_RULE)
- for (const size of [1,2,3,4]) for (const [seed,count] of seeds) {
-  let model = loadPattern(size,seed)
-  const changed = model.spins.filter(s=>s.sign!==s.initial)
-  assert.equal(changed.length,count)
-  assert.ok(changed.every(s=>s.cells.length===2))
-  assert.equal(model.cells.reduce((sum,_,i)=>sum+charge(model,i),0),0)
-  let magnitude=model.cells.reduce((sum,_,i)=>sum+Math.abs(charge(model,i)),0)
-  assert.ok(magnitude>0)
-  for(let frame=0;frame<3;frame++) {
-   model=evolve(model,rule,0.5)
-   const next=model.cells.reduce((sum,_,i)=>sum+Math.abs(charge(model,i)),0)
-   assert.ok(next<=magnitude)
-   magnitude=next
+const reversed = model => model.spins.filter(s => s.sign !== s.initial).map(s => s.p.join(',')).sort()
+const shifted = (model, dx) => model.spins.filter(s => s.sign !== s.initial).map(s => [s.p[0] + dx, s.p[1], s.p[2]].join(',')).sort()
+const cycles = (model, n) => { for (let i = 0; i < 4 * n; i++) model = clockStep(model, i); return model }
+const energy = model => model.cells.reduce((sum, _, i) => sum + 2 * charge(model, i) ** 2, 0)
+
+test('nearest-neighbour energies: a pair costs 4, a hop costs 0', () => {
+ const ice = lattice(TRACK)
+ const id = ice.spins.findIndex(s => s.cells.length === 2)
+ assert.equal(flipCost(ice, id), 4)
+ const pair = flipSpin(ice, id)
+ assert.equal(flipCost(pair, id), -4)
+ assert.ok(pair.spins.some((s, i) => i !== id && s.cells.length === 2 && flipCost(pair, i) === 0))
+})
+
+test('each sublattice appears once per tetrahedron, so a clock phase has no conflicts', () => {
+ const ice = lattice(TRACK)
+ for (const cell of ice.cells) assert.deepEqual(cell.spins.map(i => ice.spins[i].sub).sort(), [0, 1, 2, 3])
+})
+
+test('gliders repeat exactly, displaced by one cubic cell per cycle', () => {
+ for (const [pattern, dx, magnets] of [['glider-left', -4, 4], ['glider-right', 4, 4], ['glider-long', -4, 12]]) {
+  const start = loadPattern(TRACK, pattern)
+  assert.equal(reversed(start).length, magnets)
+  for (const n of [1, 2, 6]) {
+   const now = cycles(start, n)
+   assert.deepEqual(reversed(now), shifted(start, n * dx), `${pattern} after ${n}`)
+   assert.equal(energy(now), 4)
   }
  }
+})
+
+test('two gliders pass intact on one alignment and annihilate on another', () => {
+ const pass = loadPattern(TRACK, 'gliders-pass')
+ const alone = [['glider-left', -4], ['glider-right', 4]].flatMap(([p, dx]) => shifted(loadPattern(TRACK, p), 7 * dx)).sort()
+ assert.deepEqual(reversed(cycles(pass, 7)), alone)
+ assert.deepEqual(reversed(cycles(loadPattern(TRACK, 'gliders-crash'), 7)), [])
+})
+
+test('clock steps and zero-temperature sweeps never raise the energy; random order breaks the glider', () => {
+ let seed = 1
+ const random = () => (seed = seed * 48271 % 2147483647) / 2147483647
+ for (const step of [(m, i) => clockStep(m, i), m => metropolisSweep(m, 0, random)]) {
+  let model = loadPattern(2, 'random', random)
+  for (let i = 0; i < 12; i++) { const next = step(model, i); assert.ok(energy(next) <= energy(model)); model = next }
+ }
+ const start = loadPattern(TRACK, 'glider-left')
+ assert.notDeepEqual(reversed(metropolisSweep(start, 0, random)), shifted(start, -4))
+ let hot = lattice(TRACK)
+ for (let i = 0; i < 5; i++) hot = metropolisSweep(hot, 2, random)
+ assert.ok(energy(hot) > 0)
 })
