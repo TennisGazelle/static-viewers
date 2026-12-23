@@ -24,7 +24,7 @@ export function lattice(n: number) {
 }
 
 export type Model = ReturnType<typeof lattice>
-export type Pattern = 'balanced' | 'pair' | 'separated' | 'two-pairs' | 'line' | 'cross' | 'ring' | 'glider-spark' | 'gun-spark' | 'random'
+export type Pattern = 'balanced' | 'pair' | 'separated' | 'two-pairs' | 'line' | 'cross' | 'ring' | 'glider-spark' | 'gun-spark' | 'snake-left' | 'snake-right' | 'random'
 export function charge(model: Model, index: number): number {
  const cell=model.cells[index]
  return cell.spins.reduce((total,i)=>total+model.spins[i].sign*(cell.a?1:-1),0)/2
@@ -46,6 +46,8 @@ export function loadPattern(size: number, pattern: Pattern, random: ()=>number =
   cross: [[0,0,0],[-2,0,0],[2,0,0],[0,-2,0],[0,2,0]],
   ring: [[-2,-2,0],[0,-2,0],[2,-2,0],[-2,2,0],[0,2,0],[2,2,0]],
   'glider-spark': [[0,-2,0],[2,0,0],[-2,2,0],[0,2,0],[2,2,0]],
+  'snake-left': [[-3,-1,0],[-1,-1,0],[1,-1,0],[3,-1,0],[-2,1,0],[0,1,0],[2,1,0],[4,1,0]],
+  'snake-right': [[-4,-1,0],[-2,-1,0],[0,-1,0],[2,-1,0],[-3,1,0],[-1,1,0],[1,1,0],[3,1,0]],
   'gun-spark': [[-3,-2,0],[-3,0,0],[-3,2,0],[0,-1,0],[0,1,0],[3,-2,0],[3,0,0],[3,2,0]]
  }
  const targets=shapes[pattern]

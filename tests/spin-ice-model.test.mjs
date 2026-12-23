@@ -130,7 +130,7 @@ test('XL and XXL lattice seeds preserve charge and a pair annihilates in one fra
 })
 
 test('Life-inspired seeds flip distinct shared spins and preserve charge', () => {
- const seeds = [['line',4], ['cross',5], ['ring',6], ['glider-spark',5], ['gun-spark',8]]
+ const seeds = [['line',4], ['cross',5], ['ring',6], ['glider-spark',5], ['gun-spark',8], ['snake-left',8], ['snake-right',8]]
  const rule = compileRule(DEFAULT_RULE)
  for (const size of [1,2,3,4]) for (const [seed,count] of seeds) {
   let model = loadPattern(size,seed)
