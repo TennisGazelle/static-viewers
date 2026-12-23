@@ -23,5 +23,3 @@
 .spin-toolbar select{max-width:100%}
 .spin-ice :is(button,select,textarea):focus-visible{outline:3px solid #f7c65a;outline-offset:3px}
 @media(max-width:700px){.spin-toolbar label{flex-wrap:wrap}.spin-toolbar label:has(select[aria-label="Playback speed"]){flex-wrap:nowrap}.spin-details{grid-template-columns:1fr}}
-
-.snake-demo{margin:1rem 0;padding:1rem;border:1px solid #52677b;border-radius:10px}.snake-demo h2{margin:0}.snake-demo p{line-height:1.45}.snake-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.snake-controls label{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}.snake-controls :is(button,select){font:inherit;min-height:2.75rem;padding:.5rem;border-radius:6px}.snake-diagram{display:block;width:100%;max-width:720px;background:#080e1b;border-radius:8px;margin-top:1rem}
