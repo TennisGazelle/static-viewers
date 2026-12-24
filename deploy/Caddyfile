@@ -1,5 +1,5 @@
 {
-  email daniellopez123456789+hexnets@gmail.com
+  email daniellopez123456789+fun@gmail.com
 }
 
 (block_probe_paths) {
@@ -12,6 +12,7 @@ fun.tennisgazelle.com {
   root * /srv/site
   route {
     import block_probe_paths
+    rewrite /card.png /cards/static-viewers.png
     try_files {path} {path}/ /index.html
     file_server
   }
