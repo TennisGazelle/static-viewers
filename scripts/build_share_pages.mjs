@@ -2,7 +2,9 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-const base = 'https://tennisgazelle.github.io/static-viewers/'
+const base = process.env.SITE_URL
+  ? `${process.env.SITE_URL.replace(/\/$/, '')}/`
+  : 'https://tennisgazelle.github.io/static-viewers/'
 const cards = JSON.parse(await readFile(new URL('../src/data/viewer-cards.json', import.meta.url), 'utf8'))
 const dist = resolve('dist')
 const template = await readFile(resolve(dist, 'index.html'), 'utf8')
