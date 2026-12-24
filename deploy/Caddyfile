@@ -1,0 +1,18 @@
+{
+  email daniellopez123456789+hexnets@gmail.com
+}
+
+(block_probe_paths) {
+  @probe path /.env /.git/* /.DS_Store /xmlrpc.php /wp-json/* /actuator/* /telescope/* /info.php /server-status /v2/_catalog /config.json /@vite/* /.vscode/*
+  respond @probe 404
+}
+
+fun.tennisgazelle.com {
+  encode zstd gzip
+  root * /srv/site
+  route {
+    import block_probe_paths
+    try_files {path} {path}/ /index.html
+    file_server
+  }
+}
