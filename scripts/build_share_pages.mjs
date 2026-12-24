@@ -12,7 +12,7 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 
 async function writePage({ slug, title, description }) {
   const pageUrl = base + (slug ? `${slug}/` : '')
-  const image = `${base}cards/${slug || 'static-viewers'}.png`
+  const image = `${base}${slug ? `cards/${slug}.png` : 'card.png'}`
   const tags = [
     ['name', 'description', description],
     ['property', 'og:type', 'website'],
