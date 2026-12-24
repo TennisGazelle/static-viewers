@@ -109,7 +109,7 @@ def render(spec):
     if current: lines.append(current)
     for i,value in enumerate(lines): text(c,value,65,265+i*75,60,INK,True)
     text(c,'Interactive visualization',65,480,25,SOFT)
-    text(c,'tennisgazelle.github.io/static-viewers',65,548,20,ACCENT,True)
+    text(c, spec.get('site_url', 'tennisgazelle.github.io/static-viewers'),65,548,20,ACCENT,True)
     ART[spec['art']](c)
     surface.write_to_png(str(OUT / (spec['slug']+'.png')))
     print('wrote', OUT / (spec['slug']+'.png'))
@@ -118,7 +118,7 @@ def render(spec):
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     specs=json.loads((ROOT/'src/data/viewer-cards.json').read_text())
-    render({'slug':'static-viewers','title':'Static Viewers','art':'timeline'})
+    render({'slug':'static-viewers','title':'Static Viewers','art':'timeline', 'site_url': 'fun.tennisgazelle.com'})
     for spec in specs: render(spec)
 
 
