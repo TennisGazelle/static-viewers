@@ -7,7 +7,15 @@ export type Spin = { p: V; axis: V; cells: number[]; sign: number; initial: numb
 export const TRACK = 0
 const dirs: V[] = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]
 const key = (p: V) => p.join(',')
-export function lattice(n: number) {
+/** Two ordered ice states. 'straight' magnetises every tetrahedron along x; 'striped' does so only in every other z layer, with alternating ±z rows between. */
+export type Background = 'straight' | 'striped'
+function backgroundSign(background: Background, p: V, sub: number): number {
+  // p sits half an axis out from the centre of its up tetrahedron.
+  const [x,,z] = p.map((v,i)=>v-dirs[sub][i]/2)
+  if (background === 'straight' || z % 4 === 0) return sub < 2 ? 1 : -1
+  return (sub === 0 || sub === 3) === (x % 4 === 0) ? 1 : -1
+}
+export function lattice(n: number, background: Background = 'straight') {
   const reach: V = n === TRACK ? [22,5,5] : [n*3,n*3,n*3], span = n === TRACK ? 8 : n
   const cells: Cell[] = [], spins: Spin[] = [], byPosition = new Map<string,number>()
   // The centres form the diamond lattice; their shared corners form the pyrochlore lattice.
@@ -21,7 +29,7 @@ export function lattice(n: number) {
   cells.forEach((cell,ci)=>dirs.forEach((d,di)=>{
     const axis = d, p: V = [cell.p[0]+(cell.a?d[0]:-d[0])/2,cell.p[1]+(cell.a?d[1]:-d[1])/2,cell.p[2]+(cell.a?d[2]:-d[2])/2]
     const k=key(p); let si=byPosition.get(k)
-    if (si===undefined) { si=spins.length; byPosition.set(k,si); const sign=di<2?1:-1; spins.push({p,axis,cells:[],sign,initial:sign,sub:di}) }
+    if (si===undefined) { si=spins.length; byPosition.set(k,si); const sign=backgroundSign(background,p,di); spins.push({p,axis,cells:[],sign,initial:sign,sub:di}) }
     spins[si].cells.push(ci); cell.spins.push(si)
   }))
   return {cells,spins}
@@ -29,7 +37,7 @@ export function lattice(n: number) {
 
 export type Model = ReturnType<typeof lattice>
 export type Pattern = 'balanced' | 'pair' | 'separated' | 'two-pairs' | 'random' | GliderPattern
-export type GliderPattern = 'glider-left' | 'glider-right' | 'glider-long' | 'gliders-pass' | 'gliders-crash'
+export type GliderPattern = 'glider-left' | 'glider-right' | 'glider-long' | 'gliders-pass' | 'gliders-crash' | 'walker' | 'walker-pass' | 'walker-wreck'
 export function charge(model: Model, index: number): number {
  const cell=model.cells[index]
  return cell.spins.reduce((total,i)=>total+model.spins[i].sign*(cell.a?1:-1),0)/2
@@ -132,12 +140,16 @@ export function metropolisSweep(model: Model, temperature: number, random: ()=>n
  * Helical strings of 4 × `links` magnets that glide along x under clockStep, one cubic cell (4 units) per four phases.
  * The two directions come from the two shapes, not from two rules.
  */
-const HELIX: Record<'left'|'right',V[]> = {
+type GliderShape = 'left'|'right'|'walker'
+const SHAPES: Record<GliderShape,V[]> = {
  left: [[.5,.5,.5],[-.5,.5,-.5],[-1.5,1.5,-.5],[-2.5,1.5,.5]],
  right: [[-.5,-.5,.5],[-1.5,-.5,1.5],[-2.5,.5,1.5],[-3.5,.5,.5]],
+ // Only on the striped background, where `at` must be a multiple of 4 in x and z: 3 cubic cells right every 13 cycles,
+ // changing shape on the way.
+ walker: [[3.5,-.5,.5],[2.5,2.5,.5],[1.5,1.5,.5],[2.5,.5,2.5],[2.5,-.5,1.5],[1.5,.5,1.5],[3.5,2.5,1.5],[3.5,1.5,2.5]],
 }
-export function addGlider(model: Model, direction: 'left'|'right', at: V, links = 1): Model {
- for(let link=0;link<links;link++)for(const p of HELIX[direction]){
+export function addGlider(model: Model, shape: GliderShape, at: V, links = 1): Model {
+ for(let link=0;link<links;link++)for(const p of SHAPES[shape]){
   const target=[p[0]+at[0]-4*link,p[1]+at[1],p[2]+at[2]]
   const id=model.spins.findIndex(s=>s.p.every((v,i)=>v===target[i]))
   if(id<0||model.spins[id].cells.length!==2)throw new Error('Glider does not fit inside this crystal.')
@@ -146,15 +158,21 @@ export function addGlider(model: Model, direction: 'left'|'right', at: V, links 
  return model
 }
 
-/** Glider seeds always use the TRACK crystal: they need an unbroken run along x. */
-const GLIDERS: Record<GliderPattern, ['left'|'right', V, number][]> = {
- 'glider-left': [['left',[16,0,0],1]],
- 'glider-right': [['right',[-16,0,0],1]],
- 'glider-long': [['left',[16,0,0],3]],
- 'gliders-pass': [['left',[16,0,0],1],['right',[-16,0,0],1]],
- 'gliders-crash': [['left',[16,0,0],1],['right',[-14,0,-2],1]],
+/** Glider seeds always use the TRACK crystal: they need an unbroken run along x. `frames` is when playback restarts. */
+type GliderSeed = { background: Background; frames: number; shapes: [GliderShape, V, number][] }
+const GLIDERS: Record<GliderPattern, GliderSeed> = {
+ 'glider-left': {background:'straight',frames:48,shapes:[['left',[16,0,0],1]]},
+ 'glider-right': {background:'straight',frames:48,shapes:[['right',[-16,0,0],1]]},
+ 'glider-long': {background:'straight',frames:48,shapes:[['left',[16,0,0],3]]},
+ 'gliders-pass': {background:'straight',frames:48,shapes:[['left',[16,0,0],1],['right',[-16,0,0],1]]},
+ 'gliders-crash': {background:'straight',frames:48,shapes:[['left',[16,0,0],1],['right',[-14,0,-2],1]]},
+ walker: {background:'striped',frames:164,shapes:[['walker',[-20,0,0],1]]},
+ 'walker-pass': {background:'striped',frames:164,shapes:[['walker',[-20,0,0],1],['left',[16,0,0],1]]},
+ 'walker-wreck': {background:'striped',frames:120,shapes:[['walker',[-20,0,0],1],['left',[16,2,2],1]]},
 }
 export const isGliderPattern=(pattern: Pattern): pattern is GliderPattern => pattern in GLIDERS
+export const loopFrames=(pattern: GliderPattern)=>GLIDERS[pattern].frames
 function loadGliders(pattern: GliderPattern): Model {
- return GLIDERS[pattern].reduce((model,[direction,at,links])=>addGlider(model,direction,at,links),lattice(TRACK))
+ const {background,shapes}=GLIDERS[pattern]
+ return shapes.reduce((model,[shape,at,links])=>addGlider(model,shape,at,links),lattice(TRACK,background))
 }

@@ -180,3 +180,26 @@ test('clock steps and zero-temperature sweeps never raise the energy; random ord
  for (let i = 0; i < 5; i++) hot = metropolisSweep(hot, 2, random)
  assert.ok(energy(hot) > 0)
 })
+
+test('striped ice obeys the ice rule everywhere', () => {
+ const ice = lattice(TRACK, 'striped')
+ ice.cells.forEach((_, i) => assert.equal(charge(ice, i), 0))
+ assert.notDeepEqual(ice.spins.map(s => s.sign), lattice(TRACK).spins.map(s => s.sign))
+})
+
+test('the walker first repeats after 13 cycles, three cubic cells to the right', () => {
+ const start = loadPattern(TRACK, 'walker')
+ const normalized = model => { const x = Math.min(...model.spins.filter(s => s.sign !== s.initial).map(s => s.p[0])); return shifted(model, -x) }
+ for (let n = 1; n < 13; n++) assert.notDeepEqual(normalized(cycles(start, n)), normalized(start), `cycle ${n}`)
+ for (const n of [1, 2, 3]) assert.deepEqual(reversed(cycles(start, 13 * n)), shifted(start, 12 * n))
+ assert.equal(energy(cycles(start, 7)), 4)
+})
+
+test('a fast glider passes through the walker on one alignment and wrecks it on another', () => {
+ const alone = cycles(loadPattern(TRACK, 'walker'), 26)
+ // By cycle 26 the fast glider has left the track, so an undamaged walker is all that remains.
+ assert.deepEqual(reversed(cycles(loadPattern(TRACK, 'walker-pass'), 26)), reversed(alone))
+ const wreck = cycles(loadPattern(TRACK, 'walker-wreck'), 26)
+ assert.ok(reversed(wreck).length > 40)
+ assert.equal(energy(wreck), 4)
+})
