@@ -4,5 +4,8 @@
   {"slug":"color-atlas","label":"Color atlas","title":"Color Atlas","description":"Explore named colors in multiple color spaces.","art":"color"},
   {"slug":"star-wars-musical-themes","label":"Star Wars musical themes","title":"Star Wars Musical Themes","description":"Explore the connections among themes in the Star Wars scores.","art":"music"},
   {"slug":"oppenheimer-plot-map","label":"Oppenheimer plot map","title":"Oppenheimer Plot Map","description":"Follow the film's interleaved hearings and flashbacks.","art":"plot"},
-  {"slug":"bennu","label":"Bennu","title":"Bennu","description":"Follow the full orchestral score as it plays.","art":"score","section":"scores"}
+  {"slug":"bennu","label":"Bennu","title":"Bennu","description":"Follow the full orchestral score as it plays.","art":"score","section":"scores"},
+{"slug":"beem","label":"Beem","title":"Beem","description":"Follow the full orchestral score as it plays.","art":"score","section":"scores"},
+{"slug":"dance-of-the-shadows","label":"Dance of the Shadows","title":"Dance of the Shadows","description":"Follow the full orchestral score as it plays.","art":"score","section":"scores"},
+{"slug":"the-fox-and-the-balloon","label":"The Fox and the Balloon","title":"The Fox and the Balloon","description":"Follow the full score as it plays.","art":"score","section":"scores"}
 ]

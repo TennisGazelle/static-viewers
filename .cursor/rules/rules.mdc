@@ -16,7 +16,7 @@ Single source of truth for project rules. Do **not** copy this text into harness
 ## Architecture (as applied in this repo)
 
 - Vite + React + TypeScript. Client-side routing via `react-router-dom`'s `<BrowserRouter>`, mounted once in `src/main.tsx`.
-- One route = one file in `src/pages/`, wired into the `<Routes>` table in `src/App.tsx`. Link every new page from `src/pages/Home.tsx`.
+- One route = one file in `src/pages/`, wired into the `<Routes>` table in `src/App.tsx`. The scores share `src/pages/ScorePage.tsx`; their routes come from the `scores` cards in `src/data/viewer-cards.json`. Link every new page from `src/pages/Home.tsx`.
 - Non-trivial render logic for a page lives in its own component under `src/components/`, not inlined in the page file.
 - The Star Wars force graph follows the fetch → merge → D3 lifecycle in [`docs/ai/architecture.md`](../../docs/ai/architecture.md#graphs): React owns application state; D3 owns the SVG simulation, zoom and drag with cleanup. Film timelines use deterministic React/SVG rendering as described in [film timelines](../../docs/ai/architecture.md#film-timelines).
 - See [`docs/ai/architecture.md`](../../docs/ai/architecture.md) for the full file map and graph conventions.

@@ -3,11 +3,12 @@ import { Route, Routes } from 'react-router-dom'
 import ThemeToggle from './components/ThemeToggle'
 import Home from './pages/Home'
 import FilmTimelines from './pages/FilmTimelines'
-import Bennu from './pages/Bennu'
+import ScorePage from './pages/ScorePage'
 import SpinIcePage from './pages/SpinIcePage'
 import OppenheimerPlotMap from './pages/OppenheimerPlotMap'
 import ColorAtlasPage from './pages/ColorAtlasPage'
 import StarWarsMusicalThemes from './pages/StarWarsMusicalThemes'
+import viewerCards from './data/viewer-cards.json'
 import { applyTheme, getInitialTheme, type ThemeMode } from './theme'
 
 function App() {
@@ -33,7 +34,9 @@ function App() {
           path="/oppenheimer-plot-map"
           element={<OppenheimerPlotMap theme={theme} />}
         />
-        <Route path="/bennu" element={<Bennu />} />
+        {viewerCards.filter(card => card.section === 'scores').map(card => (
+          <Route key={card.slug} path={`/${card.slug}`} element={<ScorePage key={card.slug} slug={card.slug} title={card.title} />} />
+        ))}
       </Routes>
     </>
   )

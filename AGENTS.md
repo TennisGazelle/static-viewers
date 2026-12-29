@@ -23,7 +23,7 @@ React + Vite SPA hosting standalone viewer pages. Read this file, then the **one
 | Color Atlas rendering, daily discovery, source details, or datasets | [`docs/ai/architecture.md`](docs/ai/architecture.md#color-atlas) | `src/components/ColorAtlas.tsx`, `ColorDetails.tsx`, `colorDiscovery.ts`, `public/data/color-names/` |
 | Spin-ice model, rules, controls, or seeds | [`docs/ai/architecture.md`](docs/ai/architecture.md#spin-ice) | `src/components/SpinIce*`, `src/components/pinwheelModel.ts`, `PinwheelPlayground.*`, `tests/spin-ice-model.test.mjs`, `tests/pinwheel-model.test.mjs` |
 | Film timeline maps or data | [`docs/ai/architecture.md`](docs/ai/architecture.md#film-timelines) | `src/components/Timeline*`, `src/components/transitRoutes.ts`, `public/data/{primer,azkaban,tenet}.json` |
-| Score player or score pages | [`docs/ai/architecture.md`](docs/ai/architecture.md#scores) | `src/components/ScorePlayer.*`, `src/pages/Bennu.tsx`, `public/scores/` |
+| Score player or score pages | [`docs/ai/architecture.md`](docs/ai/architecture.md#scores) | `src/components/ScorePlayer.*`, `src/pages/ScorePage.tsx`, `public/scores/` |
 | Home cards, share images, or deployment metadata | [`docs/ai/architecture.md`](docs/ai/architecture.md#project-cards-and-sharing) | `src/pages/Home.tsx`, `src/data/viewer-cards.json`, `scripts/` |
 | Graph rendering / d3-force layout | [`docs/ai/architecture.md`](docs/ai/architecture.md#graphs) | `src/components/*Graph.tsx` |
 | Graph data shape/rendering (nodes, links, confidence, dedup) | [`docs/ai/architecture.md`](docs/ai/architecture.md#graphs) | `public/data/*.json` |

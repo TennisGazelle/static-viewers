@@ -28,9 +28,9 @@ The screenplay under [docs/reference](../reference/) is reference material. A de
 
 An interactive, illustrative lattice for exploring spins, emergent charges, seeds and user-defined frame rules. The cellular automaton is a model for experimentation, not a physical dynamics simulation. See [Spin ice architecture](./architecture.md#spin-ice).
 
-## Bennu
+## Scores
 
-The full orchestral score as a self-hosted player: read along while it plays, without depending on MuseScore.com. See [Scores architecture](./architecture.md#scores).
+Full scores by Tennis Gazelle (Bennu, Beem, Dance of the Shadows, The Fox and the Balloon) as a self-hosted player: read along while it plays, without depending on MuseScore.com. See [Scores architecture](./architecture.md#scores).
 
 ## Film timelines
 
