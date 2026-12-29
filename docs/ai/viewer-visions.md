@@ -28,6 +28,10 @@ The screenplay under [docs/reference](../reference/) is reference material. A de
 
 An interactive, illustrative lattice for exploring spins, emergent charges, seeds and user-defined frame rules. The cellular automaton is a model for experimentation, not a physical dynamics simulation. See [Spin ice architecture](./architecture.md#spin-ice).
 
+## Bennu
+
+The full orchestral score as a self-hosted player: read along while it plays, without depending on MuseScore.com. See [Scores architecture](./architecture.md#scores).
+
 ## Film timelines
 
 An interactive, spoiler-filled view of character paths and time travel in Primer, Harry Potter and the Prisoner of Azkaban, and Tenet. The chronology is schematic and the private story atlas is not included. See [Film timelines architecture](./architecture.md#film-timelines).

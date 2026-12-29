@@ -20,6 +20,8 @@
 | [`public/data/primer.json`](../../public/data/primer.json), [`azkaban.json`](../../public/data/azkaban.json), [`tenet.json`](../../public/data/tenet.json) | Film timeline events and paths | Editing a reconstruction; run [`film-timelines.test.mjs`](../../tests/film-timelines.test.mjs) |
 | [`src/data/viewer-cards.json`](../../src/data/viewer-cards.json), [`scripts/make_cards.py`](../../scripts/make_cards.py), [`scripts/build_share_pages.mjs`](../../scripts/build_share_pages.mjs) | Viewer-card manifest, image generation and share metadata | Adding or updating a viewer and its previews; run [`share-cards.test.mjs`](../../tests/share-cards.test.mjs) after building |
 | [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) | GitHub Pages build, 404 fallback, deploy and release | Changing delivery or build configuration |
+| [`src/pages/Bennu.tsx`](../../src/pages/Bennu.tsx), [`ScorePlayer.tsx`](../../src/components/ScorePlayer.tsx), [`ScorePlayer.css`](../../src/components/ScorePlayer.css) | Score page and reusable score player | Changing score display or playback; adding another score |
+| [`public/scores/`](../../public/scores/) | Per-score page SVGs, audio and `score.json` | Re-exporting or adding a score |
 | [`src/pages/StarWarsMusicalThemes.tsx`](../../src/pages/StarWarsMusicalThemes.tsx) | Star Wars viewer page | That page's layout/copy |
 | [`src/pages/OppenheimerPlotMap.tsx`](../../src/pages/OppenheimerPlotMap.tsx) | Oppenheimer viewer page | That page's layout/copy |
 | [`src/components/StarWarsGraph.tsx`](../../src/components/StarWarsGraph.tsx) | Observable-style D3 force graph, controls, and coordinated catalogue tables | Graph layout, interactions, visual type mappings, table columns, or loaded data shards |
@@ -85,6 +87,12 @@ Glider seeds run on the `TRACK` crystal, a bar along x. Each is a helical string
 ## Film timelines
 
 `/film-timelines` offers the Primer, Prisoner of Azkaban, and Tenet reconstructions. [`FilmTimelines.tsx`](../../src/pages/FilmTimelines.tsx) provides the film selector; [`TimelineGraph.tsx`](../../src/components/TimelineGraph.tsx) and [`transitRoutes.ts`](../../src/components/transitRoutes.ts) are adapted from the original Can You Hear Me causality atlas, using deterministic React/SVG positions rather than a force layout. Each `public/data/{primer,azkaban,tenet}.json` supplies its own character colors, lane assignments, events, paths, annotations and jump points. Path arrows follow personal time; reverse and causal paths are dashed or dotted. Map dates and spacing are schematic. JSON is fetched using Vite's base URL. Styles and the SIL OFL Jost fonts are scoped to this page. The page and SVG use light/dark theme tokens, including route color contrast and map backgrounds. On narrow screens, character filters, the key and jump links are grouped behind the Filters & navigation control, while the map remains horizontally scrollable at a readable size. Primer's novel-specific bridge and private story data are excluded.
+
+## Scores
+
+`ScorePlayer` takes a `slug` and loads `public/scores/<slug>/score.json`, which gives the credit, audio filename, page count and aspect ratio, and one entry per measure: zero-based page, bounding box as fractions of the page, and `start`/`end` times in seconds. Measures absent from the recording have no times: they cannot be sought, and the cursor hides while the audio plays material that is not in the score. Pages are `page-1.svg` onward. The cursor and page following derive from the audio element's current time. Clicking a measure seeks to it; scrolling by wheel or touch turns following off until the next seek. Repeats are not handled: each measure is assumed to play once, in order.
+
+The `bennu` assets were exported offline from a MuseScore 4.7.8 file with npm `webmscore` 1.2.1 (built on MuseScore 4.0), which is not a dependency of this site. A working copy was marked as format 4.00 so its page style was honoured and switched from continuous to page view; the title frame, footer and part excerpts were omitted. Audio is the composer's recording, which follows the score's tempo map, so measure times come directly from the score. A replacement `audio.mp3` with different timing needs new times in `score.json`.
 
 ## Project cards and sharing
 

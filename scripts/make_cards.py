@@ -89,7 +89,16 @@ def plot(c):
         dot(c,x,y,12,col)
 
 
-ART={'timeline':timeline,'spin':spin,'color':color,'music':music,'plot':plot}
+def score(c):
+    for y in [165,295,425]:
+        for i in range(5): line(c,[(735,y+i*15),(1085,y+i*15)],'#60758a',2)
+    line(c,[(735,165),(735,485)],'#60758a',4)
+    c.set_source_rgba(*rgb(ACCENT),.28); c.rectangle(880,150,95,350); c.fill()
+    for x,y in [(790,210),(905,195),(945,180),(1030,210),(800,340),(925,325),(1035,310),(790,470),(910,455),(1020,440)]:
+        dot(c,x,y,9,SOFT); line(c,[(x+8,y),(x+8,y-48)],SOFT,3)
+
+
+ART={'timeline':timeline,'spin':spin,'color':color,'music':music,'plot':plot,'score':score}
 
 
 def render(spec):

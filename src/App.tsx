@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import ThemeToggle from './components/ThemeToggle'
 import Home from './pages/Home'
 import FilmTimelines from './pages/FilmTimelines'
+import Bennu from './pages/Bennu'
 import SpinIcePage from './pages/SpinIcePage'
 import OppenheimerPlotMap from './pages/OppenheimerPlotMap'
 import ColorAtlasPage from './pages/ColorAtlasPage'
@@ -32,6 +33,7 @@ function App() {
           path="/oppenheimer-plot-map"
           element={<OppenheimerPlotMap theme={theme} />}
         />
+        <Route path="/bennu" element={<Bennu />} />
       </Routes>
     </>
   )

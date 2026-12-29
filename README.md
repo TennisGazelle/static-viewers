@@ -11,6 +11,7 @@ A React + Vite single-page app hosting standalone visual explainers and explorat
 - [`/color-atlas`](https://tennisgazelle.github.io/static-viewers/color-atlas) — named colors across mathematical color spaces
 - [`/star-wars-musical-themes`](https://tennisgazelle.github.io/static-viewers/star-wars-musical-themes)
 - [`/oppenheimer-plot-map`](https://tennisgazelle.github.io/static-viewers/oppenheimer-plot-map)
+- [`/bennu`](https://tennisgazelle.github.io/static-viewers/bennu/) — full orchestral score with synchronized playback
 
 The home page (`/`) groups viewer cards, live projects, and repositories. Viewer share images can be regenerated with `npm run cards:generate` after installing `scripts/requirements-cards.txt`; see [the card guide](docs/ai/architecture.md#project-cards-and-sharing).
 
