@@ -30,7 +30,7 @@ An interactive, illustrative lattice for exploring spins, emergent charges, seed
 
 ## Scores
 
-Full scores by Tennis Gazelle (Bennu, Beem, Dance of the Shadows, The Fox and the Balloon, Logan's Memory) as a self-hosted player: read along while it plays, without depending on MuseScore.com. See [Scores architecture](./architecture.md#scores).
+Full scores by Tennis Gazelle (Bennu, Beem, Dance of the Shadows, The Fox and the Balloon, Logan's Memory, Hanson's Theme, The Mountain Villagers) as a self-hosted player: read along while it plays, without depending on MuseScore.com. See [Scores architecture](./architecture.md#scores).
 
 ## Film timelines
 
