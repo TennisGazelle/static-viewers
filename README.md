@@ -13,7 +13,7 @@ A React + Vite single-page app hosting standalone visual explainers and explorat
 - [`/oppenheimer-plot-map`](https://tennisgazelle.github.io/static-viewers/oppenheimer-plot-map)
 - [`/bennu`](https://tennisgazelle.github.io/static-viewers/bennu/) — full orchestral score with synchronized playback
 
-The home page (`/`) groups viewer cards, live projects, and repositories. Viewer share images can be regenerated with `npm run cards:generate` after installing `scripts/requirements-cards.txt`; see [the card guide](docs/ai/architecture.md#project-cards-and-sharing).
+The home page (`/`) groups viewer cards, scores, live projects, and repositories. Viewer share images can be regenerated with `npm run cards:generate` after installing `scripts/requirements-cards.txt`; see [the card guide](docs/ai/architecture.md#project-cards-and-sharing).
 
 Project intent is indexed in [`docs/ai/viewer-visions.md`](./docs/ai/viewer-visions.md). Color Atlas has a dedicated sourcing and product vision in [`docs/ai/color-atlas-vision.md`](./docs/ai/color-atlas-vision.md).
 
@@ -58,7 +58,7 @@ Commits represent scenes in screenplay order; merges show where flashbacks retur
 
 ## License
 
-Licensed under CC BY-NC 4.0 — see [LICENSE](./LICENSE).
+Code and other original content are licensed under CC BY-NC 4.0 — see [LICENSE](./LICENSE). The music (compositions, score images and recordings) under `public/scores/` is **not** covered: all rights reserved — see [public/scores/LICENSE](./public/scores/LICENSE).
 
 ## Contributing / agents
 

@@ -9,6 +9,8 @@ type TimedMeasure = { index: number; start: number; end: number }
 type Score = {
   title: string
   credit: string
+  copyright: string
+  links?: { label: string; url: string }[]
   audio: string
   pageCount: number
   pageAspect: number
@@ -138,7 +140,10 @@ export default function ScorePlayer({ slug }: { slug: string }) {
 
   return (
     <section className="score-player" aria-label={`${score.title} score player`} onKeyDown={onKeyDown}>
-      <p className="score-credit">{score.credit}</p>
+      <p className="score-credit">
+        {score.credit}
+        {score.links?.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}
+      </p>
       <div
         className="score-stage"
         ref={stageRef}
@@ -204,6 +209,7 @@ export default function ScorePlayer({ slug }: { slug: string }) {
         </div>
         <button type="button" aria-pressed={follow} onClick={() => setFollow(!follow)}>Follow</button>
       </div>
+      <p className="score-copyright">{score.copyright}</p>
       {error && <p className="score-error" role="alert">{error}</p>}
 
       <audio

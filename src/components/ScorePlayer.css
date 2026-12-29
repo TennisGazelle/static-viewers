@@ -7,7 +7,9 @@
 .score-page .viewer-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
 
 .score-player { width: min(1500px, 100%); margin: 0 auto; }
-.score-credit { margin: 6px 0 16px; color: var(--viewer-muted); }
+.score-credit { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 16px; color: var(--viewer-muted); }
+.score-credit a { font-weight: 700; text-underline-offset: 3px; }
+.score-copyright { margin: 12px 0 0; color: var(--viewer-muted); font-size: .8rem; }
 
 /* Pages run left to right, like MuseScore's page view. */
 .score-stage {

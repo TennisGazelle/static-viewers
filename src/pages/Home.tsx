@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom'
 import viewerCards from '../data/viewer-cards.json'
 
+type ViewerCard = { slug: string; label: string; description: string; section?: string }
+
+const cards: ViewerCard[] = viewerCards
+const scores = cards.filter(card => card.section === 'scores')
+const viewers = cards.filter(card => card.section !== 'scores')
+
 type Project = { title: string; href: string; image?: string; description?: string }
 
 const liveProjects: Project[] = [
@@ -30,6 +36,14 @@ function CardContent({ title, description, image, external = false }: Project & 
   </>
 }
 
+function ViewerCards({ cards }: { cards: ViewerCard[] }) {
+  return cards.map(card => (
+    <Link className="project-card" to={`/${card.slug}`} key={card.slug}>
+      <CardContent title={card.label} href={`/${card.slug}`} description={card.description} image={`${import.meta.env.BASE_URL}cards/${card.slug}.png`} />
+    </Link>
+  ))
+}
+
 function Home() {
   return (
     <main className="home-page">
@@ -41,10 +55,14 @@ function Home() {
       <section className="home-section" aria-labelledby="static-viewers-heading">
         <h2 id="static-viewers-heading">Static viewers</h2>
         <nav className="project-grid" aria-label="Static viewers">
-          {viewerCards.map(card => {
-            const project = { title: card.label, href: `/${card.slug}`, description: card.description, image: `${import.meta.env.BASE_URL}cards/${card.slug}.png` }
-            return <Link className="project-card" to={project.href} key={card.slug}><CardContent {...project} /></Link>
-          })}
+          <ViewerCards cards={viewers} />
+        </nav>
+      </section>
+
+      <section className="home-section" aria-labelledby="scores-heading">
+        <h2 id="scores-heading">Scores</h2>
+        <nav className="project-grid" aria-label="Scores">
+          <ViewerCards cards={scores} />
         </nav>
       </section>
 
