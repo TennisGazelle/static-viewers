@@ -81,9 +81,16 @@ export default function ScorePlayer({ slug }: { slug: string }) {
     const left = page.offsetLeft + measure.x * page.offsetWidth
     const right = left + measure.width * page.offsetWidth
     const margin = stage.clientWidth * 0.08
-    if (left >= stage.scrollLeft + margin && right <= stage.scrollLeft + stage.clientWidth - margin) return
+    const top = page.offsetTop + measure.y * page.offsetHeight
+    const height = measure.height * page.offsetHeight
+    const fitsAcross = left >= stage.scrollLeft + margin && right <= stage.scrollLeft + stage.clientWidth - margin
+    // A system taller than the stage keeps whatever part the reader scrolled to, if any of it shows.
+    const fitsDown = height > stage.clientHeight
+      ? top < stage.scrollTop + stage.clientHeight * 0.75 && top + height > stage.scrollTop + stage.clientHeight * 0.25
+      : top >= stage.scrollTop && top + height <= stage.scrollTop + stage.clientHeight
+    if (fitsAcross && fitsDown) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    stage.scrollTo({ left: left - margin, behavior: reduced ? 'auto' : behavior })
+    stage.scrollTo({ left: fitsAcross ? stage.scrollLeft : left - margin, top: fitsDown ? stage.scrollTop : top - 16, behavior: reduced ? 'auto' : behavior })
   }, [score])
 
   useEffect(() => {
@@ -116,7 +123,12 @@ export default function ScorePlayer({ slug }: { slug: string }) {
   const onPageClick = (event: MouseEvent<HTMLDivElement>, page: number) => {
     const box = event.currentTarget.getBoundingClientRect()
     const x = (event.clientX - box.left) / box.width
-    const index = score?.measures.findIndex(m => m.page === page && x >= m.x && x < m.x + m.width) ?? -1
+    const y = (event.clientY - box.top) / box.height
+    // A page can hold several systems, so take the vertically nearest measure in this column.
+    const distance = (m: Measure) => Math.max(m.y - y, y - m.y - m.height, 0)
+    const column = (score?.measures ?? []).filter(m => m.page === page && x >= m.x && x < m.x + m.width)
+    const hit = column.sort((a, b) => distance(a) - distance(b))[0]
+    const index = hit ? score?.measures.indexOf(hit) : -1
     seekMeasure(timed.find(measure => measure.index === index))
   }
 
