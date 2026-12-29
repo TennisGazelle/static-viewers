@@ -17,7 +17,7 @@ type Score = {
   measures: Measure[]
 }
 
-const ZOOMS = [1, 1.5, 2, 3]
+const ZOOMS = [1, 1.5, 2, 3, 4]
 const RATES = [0.5, 0.75, 1, 1.25]
 
 // The small allowance absorbs rounding when a seek lands on a barline.
