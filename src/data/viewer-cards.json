@@ -7,5 +7,6 @@
   {"slug":"bennu","label":"Bennu","title":"Bennu","description":"Follow the full orchestral score as it plays.","art":"score","section":"scores"},
 {"slug":"beem","label":"Beem","title":"Beem","description":"Follow the full orchestral score as it plays.","art":"score","section":"scores"},
 {"slug":"dance-of-the-shadows","label":"Dance of the Shadows","title":"Dance of the Shadows","description":"Follow the full orchestral score as it plays.","art":"score","section":"scores"},
-{"slug":"the-fox-and-the-balloon","label":"The Fox and the Balloon","title":"The Fox and the Balloon","description":"Follow the full score as it plays.","art":"score","section":"scores"}
+{"slug":"the-fox-and-the-balloon","label":"The Fox and the Balloon","title":"The Fox and the Balloon","description":"Follow the full score as it plays.","art":"score","section":"scores"},
+  {"slug":"logans-memory","label":"Logan’s Memory","title":"Logan’s Memory","description":"Follow the full orchestral score as it plays.","art":"score","section":"scores"}
 ]

@@ -11,7 +11,7 @@ A React + Vite single-page app hosting standalone visual explainers and explorat
 - [`/color-atlas`](https://tennisgazelle.github.io/static-viewers/color-atlas) — named colors across mathematical color spaces
 - [`/star-wars-musical-themes`](https://tennisgazelle.github.io/static-viewers/star-wars-musical-themes)
 - [`/oppenheimer-plot-map`](https://tennisgazelle.github.io/static-viewers/oppenheimer-plot-map)
-- [`/bennu`](https://tennisgazelle.github.io/static-viewers/bennu/), [`/beem`](https://tennisgazelle.github.io/static-viewers/beem/), [`/dance-of-the-shadows`](https://tennisgazelle.github.io/static-viewers/dance-of-the-shadows/), [`/the-fox-and-the-balloon`](https://tennisgazelle.github.io/static-viewers/the-fox-and-the-balloon/) — full scores with synchronized playback
+- [`/bennu`](https://tennisgazelle.github.io/static-viewers/bennu/), [`/beem`](https://tennisgazelle.github.io/static-viewers/beem/), [`/dance-of-the-shadows`](https://tennisgazelle.github.io/static-viewers/dance-of-the-shadows/), [`/the-fox-and-the-balloon`](https://tennisgazelle.github.io/static-viewers/the-fox-and-the-balloon/), [`/logans-memory`](https://tennisgazelle.github.io/static-viewers/logans-memory/) — full scores with synchronized playback
 
 The home page (`/`) groups viewer cards, scores, live projects, and repositories. Viewer share images can be regenerated with `npm run cards:generate` after installing `scripts/requirements-cards.txt`; see [the card guide](docs/ai/architecture.md#project-cards-and-sharing).
 
