@@ -1,6 +1,11 @@
 Copyright (c) 2026 TennisGazelle
 
-This work is licensed under the Creative Commons Attribution-NonCommercial 4.0
+Scope: this license covers this repository except the music. The compositions,
+score images and recordings under public/scores/ are all rights reserved; see
+public/scores/LICENSE. The exception applies to every commit and release that
+contains them.
+
+Except for the music described above, this work is licensed under the Creative Commons Attribution-NonCommercial 4.0
 International License (CC BY-NC 4.0).
 
 You are free to:
