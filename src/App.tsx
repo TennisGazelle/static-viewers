@@ -9,6 +9,7 @@ import OppenheimerPlotMap from './pages/OppenheimerPlotMap'
 import ColorAtlasPage from './pages/ColorAtlasPage'
 import StarWarsMusicalThemes from './pages/StarWarsMusicalThemes'
 import viewerCards from './data/viewer-cards.json'
+import { installInteractionTracking } from './analytics'
 import { applyTheme, getInitialTheme, type ThemeMode } from './theme'
 
 function App() {
@@ -17,6 +18,8 @@ function App() {
   useEffect(() => {
     applyTheme(theme)
   }, [theme])
+
+  useEffect(() => installInteractionTracking(), [])
 
   return (
     <>
