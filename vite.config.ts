@@ -4,5 +4,5 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/static-viewers/' : '/',
+  base: command === 'build' ? (process.env.VITE_BASE_PATH ?? '/') : '/',
 }))

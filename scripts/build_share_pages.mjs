@@ -2,7 +2,9 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-const base = 'https://tennisgazelle.github.io/static-viewers/'
+const base = process.env.SITE_URL
+  ? process.env.SITE_URL.replace(/\/$/, '') + '/'
+  : 'https://tennisgazelle.github.io/static-viewers/'
 const cards = JSON.parse(
   await readFile(new URL('../src/data/viewer-cards.json', import.meta.url), 'utf8'),
 )
@@ -17,7 +19,7 @@ const escape = (value) =>
 
 async function writePage({ slug, title, description }) {
   const pageUrl = base + (slug ? `${slug}/` : '')
-  const image = `${base}cards/${slug || 'static-viewers'}.png`
+  const image = base + (slug ? `cards/${slug}.png` : 'card.png')
   const tags = [
     ['name', 'description', description],
     ['property', 'og:type', 'website'],
