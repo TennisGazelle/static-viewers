@@ -15,6 +15,8 @@ function ThemeToggle({ mode, onChange }: ThemeToggleProps) {
       aria-pressed={mode === 'dark'}
       aria-label={`Switch to ${nextMode} mode`}
       title={`Switch to ${nextMode} mode`}
+      data-analytics-event="theme_toggle"
+      data-analytics-label={`${mode} to ${nextMode}`}
       onClick={() => onChange(nextMode)}
     >
       <span aria-hidden="true">{mode === 'dark' ? '☀' : '☾'}</span>
