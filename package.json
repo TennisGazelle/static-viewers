@@ -9,8 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "cards:generate": "python scripts/make_cards.py",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/*.mjs\" \"tests/*.mjs\" \"*.{ts,html}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/*.mjs\" \"tests/*.mjs\" \"*.{ts,html}\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/*.mjs\" \"score-export/*.mjs\" \"tests/*.mjs\" \"*.{ts,html}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/*.mjs\" \"score-export/*.mjs\" \"tests/*.mjs\" \"*.{ts,html}\""
   },
   "dependencies": {
     "@gitgraph/react": "^1.6.0",
