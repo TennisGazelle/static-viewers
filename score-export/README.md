@@ -7,7 +7,6 @@ Turns the composer's MuseScore files into what the score pages load: one SVG per
 | Path | Contents |
 |---|---|
 | `sources/<slug>/score.mscz` | MuseScore file, all rights reserved ([notice](../public/scores/LICENSE)) |
-| `sources/<slug>/recording.wav` | Lossless recording, stored with Git LFS ([not added yet](#recordings)) |
 | `export.py` | Converts a file, runs the engine, checks the result, trims and writes the output |
 | `engine.mjs` | Runs `webmscore` on one converted file |
 | `webmscore/` | Submodule: source of the engine |
@@ -46,7 +45,7 @@ The output is repeatable, so an unchanged source leaves no diff.
 ## Add or update a score
 
 1. Save the file as `sources/<slug>/score.mscz`.
-2. Make the page's audio: `ffmpeg -i recording.wav -b:a 192k public/scores/<slug>/audio.mp3`.
+2. Make the page's audio: `ffmpeg -i <recording>.wav -b:a 192k public/scores/<slug>/audio.mp3`.
 3. For a new score, add its card to [`viewer-cards.json`](../src/data/viewer-cards.json) with `"section": "scores"`, then generate [its image](../docs/ai/architecture.md#project-cards-and-sharing).
 4. Run the export. A new `score.json` gets the card's title, the standard credit and measure times from the score's tempo markings. Add any outbound `links` to it.
 5. Play the page and check that the highlighted measure matches the sound.
@@ -74,14 +73,4 @@ After loading, it compares key signatures, element counts and every note's pitch
 
 The files are as the composer supplied them, except that *Logan's Memory* has a leftover note about a different piece removed from the score and its parts.
 
-### Recordings
-
-The page audio in `public/scores/` was made from lossless WAV files, which are not in the repository yet. Two exceed GitHub's 100 MB limit for ordinary files, so [`.gitattributes`](../.gitattributes) sends `sources/**/*.wav` to [Git LFS](https://git-lfs.com). To add one:
-
-```bash
-git lfs install
-cp <recording>.wav score-export/sources/<slug>/recording.wav
-git add score-export/sources && git commit && git push
-```
-
-The export and CI do not need them.
+The recordings are kept only as the 192 kbps `audio.mp3` files in `public/scores/`. The lossless originals stay with the composer; do not commit them.

@@ -1,9 +1,8 @@
 Copyright (c) 2026 TennisGazelle
 
 Scope: this license covers this repository except the music. The compositions,
-score images and recordings under public/scores/, and their MuseScore files and
-recordings under score-export/sources/, are all rights reserved; see
-public/scores/LICENSE. The exception applies to every commit and release that
+score images and recordings under public/scores/, and their MuseScore files
+under score-export/sources/, are all rights reserved; see public/scores/LICENSE. The exception applies to every commit and release that
 contains them.
 
 Except for the music described above, this work is licensed under the Creative Commons Attribution-NonCommercial 4.0
