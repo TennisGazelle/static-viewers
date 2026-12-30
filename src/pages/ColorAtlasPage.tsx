@@ -5,7 +5,9 @@ function ColorAtlasPage() {
   return (
     <main className="viewer-page color-atlas-page">
       <header className="viewer-hero color-atlas-hero">
-        <Link className="back-link" to="/">← All viewers</Link>
+        <Link className="back-link" to="/">
+          ← All viewers
+        </Link>
         <h1>Color Atlas</h1>
         <p className="viewer-deck">Explore named colors in multiple color spaces.</p>
       </header>

@@ -25,6 +25,7 @@ React + Vite SPA hosting standalone viewer pages. Read this file, then the **one
 | Film timeline maps or data | [`docs/ai/architecture.md`](docs/ai/architecture.md#film-timelines) | `src/components/Timeline*`, `src/components/transitRoutes.ts`, `public/data/{primer,azkaban,tenet}.json` |
 | Score player or score pages | [`docs/ai/architecture.md`](docs/ai/architecture.md#scores) | `src/components/ScorePlayer.*`, `src/pages/ScorePage.tsx`, `public/scores/` |
 | Home cards, share images, or deployment metadata | [`docs/ai/architecture.md`](docs/ai/architecture.md#project-cards-and-sharing) | `src/pages/Home.tsx`, `src/data/viewer-cards.json`, `scripts/` |
+| Formatting, verification, or deployment | [`docs/ai/architecture.md`](docs/ai/architecture.md#development-and-verification) | `package.json`, `.prettierrc.json`, `tests/`, `.github/workflows/deploy.yml` |
 | Graph rendering / d3-force layout | [`docs/ai/architecture.md`](docs/ai/architecture.md#graphs) | `src/components/*Graph.tsx` |
 | Graph data shape/rendering (nodes, links, confidence, dedup) | [`docs/ai/architecture.md`](docs/ai/architecture.md#graphs) | `public/data/*.json` |
 | Star Wars catalogue data *content* (which theme, taxonomy, source page) | [`STAR_WARS_DATA_MAPPING.md`](STAR_WARS_DATA_MAPPING.md) | `public/data/star-wars-*.json` |

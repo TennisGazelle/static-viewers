@@ -16,6 +16,7 @@
 | [`public/data/color-names/manifest.json`](../../public/data/color-names/manifest.json) and [`color-names.json`](../../public/data/color-names.json) | Color-source shards and CSS seed | Adding licensed/public color-name sources; follow [`color-atlas-vision.md`](./color-atlas-vision.md) source policy |
 | [`src/pages/SpinIcePage.tsx`](../../src/pages/SpinIcePage.tsx), [`SpinIce.tsx`](../../src/components/SpinIce.tsx), [`SpinIce.css`](../../src/components/SpinIce.css) | Spin-ice page, projected canvas and controls | Changing the display or interactions |
 | [`spinIceModel.ts`](../../src/components/spinIceModel.ts), [`spinIceRule.ts`](../../src/components/spinIceRule.ts) | Lattice, frame updates, seeds and rule parser | Changing model or rule semantics; run [`spin-ice-model.test.mjs`](../../tests/spin-ice-model.test.mjs) |
+| [`PinwheelPlayground.tsx`](../../src/components/PinwheelPlayground.tsx), [`pinwheelModel.ts`](../../src/components/pinwheelModel.ts), [`PinwheelPlayground.css`](../../src/components/PinwheelPlayground.css) | Pinwheel controls, point-dipole model and styles | Changing the 2D playground; run [`pinwheel-model.test.mjs`](../../tests/pinwheel-model.test.mjs) |
 | [`src/pages/FilmTimelines.tsx`](../../src/pages/FilmTimelines.tsx), [`TimelineGraph.tsx`](../../src/components/TimelineGraph.tsx), [`transitRoutes.ts`](../../src/components/transitRoutes.ts) | Film selector and deterministic transit-style maps | Changing timeline rendering, routing or interaction |
 | [`public/data/primer.json`](../../public/data/primer.json), [`azkaban.json`](../../public/data/azkaban.json), [`tenet.json`](../../public/data/tenet.json) | Film timeline events and paths | Editing a reconstruction; run [`film-timelines.test.mjs`](../../tests/film-timelines.test.mjs) |
 | [`src/data/viewer-cards.json`](../../src/data/viewer-cards.json), [`scripts/make_cards.py`](../../scripts/make_cards.py), [`scripts/build_share_pages.mjs`](../../scripts/build_share_pages.mjs) | Viewer-card manifest, image generation and share metadata | Adding or updating a viewer and its previews; run [`share-cards.test.mjs`](../../tests/share-cards.test.mjs) after building |
@@ -28,6 +29,12 @@
 | [`public/data/star-wars-*.json`](../../public/data) (12 shards — see `DATA_FILES` in `StarWarsGraph.tsx`) | Graph topology and catalogue-derived records, fetched and merged at runtime | Adding/editing nodes, links, census counts, or confidence values. For *what* to add/how it maps to the source catalogue, see [`STAR_WARS_DATA_MAPPING.md`](../../STAR_WARS_DATA_MAPPING.md) |
 | [`src/index.css`](../../src/index.css) | Black-and-gold theme tokens, global base styles, and shared `.viewer-page` shell | Site-wide styles or viewer presentation |
 | [`docs/reference/`](../../docs/reference/) | Source PDFs (Oppenheimer screenplay, Star Wars catalogue) | Adding reference material |
+
+## Development and verification
+
+Run `npm ci`, `npm run lint`, `npm run format:check`, `npm run build`, then `node --test tests/*.test.mjs`. The full test command needs a Node version with native TypeScript stripping, such as Node 24; share-card tests also need the built `dist/` files. The Pages workflow currently builds on Node 20 and does not run these checks.
+
+`npm run format` applies [Prettier](../../.prettierrc.json) to hand-written TypeScript, JavaScript modules, CSS and root HTML/config source. It intentionally excludes datasets, generated share images and score assets. Format the Python card generator with `python -m black --line-length 100 scripts/make_cards.py` (install Black separately). Prefer descriptive names for non-obvious units and thresholds, keep simulation state and rules in their model modules, and document changes to those boundaries here. Keep JSX text and rendered whitespace intact when formatting.
 
 ## Routing
 

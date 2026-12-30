@@ -1,10 +1,5 @@
 import { Link } from 'react-router-dom'
-import {
-  Gitgraph,
-  Orientation,
-  TemplateName,
-  templateExtend,
-} from '@gitgraph/react'
+import { Gitgraph, Orientation, TemplateName, templateExtend } from '@gitgraph/react'
 import { useMemo, useState } from 'react'
 import type { GitgraphUserApi, BranchUserApi } from '@gitgraph/core'
 import type { ReactElement } from 'react'
@@ -113,33 +108,23 @@ function buildOppenheimerPlot(gitgraph: PlotGitgraph) {
     .tag('B&W, INT, Senate committee room, 1959')
   // .tag('first instance of "this is not a trial"')
 
-  fission.commit(
-    'Robb: why leave the US? Cambridge under Blackett; were you happier there?',
-  )
+  fission.commit('Robb: why leave the US? Cambridge under Blackett; were you happier there?')
 
-  const cambridge = branchWithColor(
-    fission,
-    'fission-cambridge',
-    BRANCH_COLOR.cambridge,
-  )
+  const cambridge = branchWithColor(fission, 'fission-cambridge', BRANCH_COLOR.cambridge)
   cambridge
     .commit('Young Oppie in bed: particle visions, homesick, hidden universe')
     .tag('colour, INT, Cambridge, mid-1920s')
-  cambridge.commit(
-    'Blackett lab: denied Bohr lecture; injects cyanide into the apple',
-  )
+  cambridge.commit('Blackett lab: denied Bohr lecture; injects cyanide into the apple')
   cambridge.commit('Sneaks into Bohr lecture; raises hand with a question')
 
-  fusion.commit(
-    'McGee: relationship with Oppenheimer; met 1947 as AEC commissioner / IAS board',
-  )
+  fusion.commit('McGee: relationship with Oppenheimer; met 1947 as AEC commissioner / IAS board')
 
   const ias = branchWithColor(fusion, 'fusion-ias', BRANCH_COLOR.ias)
   ias
     .commit("Meets Oppie at IAS; corrects 'straws'; commute comes with the house")
     .tag('B&W, EXT/INT, Institute for Advanced Study, 1947')
   ias.commit(
-    "Self-made man / father was one; Einstein at the pond; shoe salesman; Oppie walks to Einstein as hat blows",
+    'Self-made man / father was one; Einstein at the pond; shoe salesman; Oppie walks to Einstein as hat blows',
   )
 
   fission.commit('Continues statement: struggled to visualize the new world')
@@ -148,55 +133,33 @@ function buildOppenheimerPlot(gitgraph: PlotGitgraph) {
     'Panic: Los Alamos apple insert; grabs poisoned apple from Bohr; Göttingen under Born; algebra like sheet music',
   )
   cambridge
-    .commit(
-      'Göttingen montage: art, Stravinsky, Waste Land, smashing glass, waves',
-    )
+    .commit('Göttingen montage: art, Stravinsky, Waste Land, smashing glass, waves')
     .tag('MONTAGE')
 
   fission.merge(cambridge)
 
-  ias.commit(
-    'Einstein ignores Strauss; past associations; job is yours; "with a great commute"',
-  )
+  ias.commit('Einstein ignores Strauss; past associations; job is yours; "with a great commute"')
 
   fusion.merge(ias)
 
-  fusion.commit(
-    'Senate: concerned what he said to Einstein; "we all know what happened later"',
-  )
+  fusion.commit('Senate: concerned what he said to Einstein; "we all know what happened later"')
 
   fission.commit('After Göttingen… Leiden in Holland')
 
   const europe = branchWithColor(fission, 'fission-europe', BRANCH_COLOR.europe)
-  europe
-    .commit('Lectures in Dutch; meets Isidor Rabi')
-    .tag('colour, INT, Leiden, late 1920s')
-  europe.commit(
-    'Train to Zurich: Dutch in six weeks; schvitzer; seek out Heisenberg',
-  )
-  europe.commit(
-    'Zurich: meets Heisenberg; New Mexico canyons; "go home, cowboys"',
-  )
+  europe.commit('Lectures in Dutch; meets Isidor Rabi').tag('colour, INT, Leiden, late 1920s')
+  europe.commit('Train to Zurich: Dutch in six weeks; schvitzer; seek out Heisenberg')
+  europe.commit('Zurich: meets Heisenberg; New Mexico canyons; "go home, cowboys"')
 
   fission.merge(europe)
 
-  fission.commit(
-    'Paths crossed; Robb: any Russians?; appointments at Caltech and Berkeley',
-  )
+  fission.commit('Paths crossed; Robb: any Russians?; appointments at Caltech and Berkeley')
 
-  const berkeley = branchWithColor(
-    fission,
-    'fission-berkeley',
-    BRANCH_COLOR.berkeley,
-  )
+  const berkeley = branchWithColor(fission, 'fission-berkeley', BRANCH_COLOR.berkeley)
   berkeley
-    .commit(
-      'Meets Lawrence at the rad lab; theory next door; first pupil Lomanitz',
-    )
+    .commit('Meets Lawrence at the rad lab; theory next door; first pupil Lomanitz')
     .tag('colour, INT/EXT, Berkeley, early 1930s')
-  berkeley.commit(
-    'Class fills; dissolve years later; stellar-collapse lecture with Snyder',
-  )
+  berkeley.commit('Class fills; dissolve years later; stellar-collapse lecture with Snyder')
 }
 
 type OppenheimerPlotMapProps = {
@@ -205,10 +168,7 @@ type OppenheimerPlotMapProps = {
 
 function OppenheimerPlotMap({ theme }: OppenheimerPlotMapProps) {
   const [settings, setSettings] = useState<GraphSettings>(initialGraphSettings)
-  const options = useMemo(
-    () => ({ ...graphOptions(theme), ...settings }),
-    [settings, theme],
-  )
+  const options = useMemo(() => ({ ...graphOptions(theme), ...settings }), [settings, theme])
 
   return (
     <main className="viewer-page oppenheimer-page">
@@ -218,8 +178,8 @@ function OppenheimerPlotMap({ theme }: OppenheimerPlotMapProps) {
         </Link>
         <h1>Oppenheimer plot map</h1>
         <p className="viewer-deck">
-          A git-style map of the film&apos;s interleaved hearings and flashbacks.
-          Warm amber is fission (colour); cool steel is fusion (black-and-white).
+          A git-style map of the film&apos;s interleaved hearings and flashbacks. Warm amber is
+          fission (colour); cool steel is fusion (black-and-white).
         </p>
       </header>
 
@@ -271,10 +231,7 @@ function OppenheimerPlotMap({ theme }: OppenheimerPlotMapProps) {
       </section>
 
       <div className="plot-stage">
-        <Gitgraph
-          key={`${theme}-${JSON.stringify(settings)}`}
-          options={options}
-        >
+        <Gitgraph key={`${theme}-${JSON.stringify(settings)}`} options={options}>
           {buildOppenheimerPlot}
         </Gitgraph>
       </div>
