@@ -16,19 +16,30 @@ function cleanLabel(value: string | null | undefined) {
 }
 
 function labelFor(element: HTMLElement) {
+  const text = element.tagName === 'TR' ? element.querySelector('th')?.textContent : element.textContent
   return cleanLabel(
     element.dataset.analyticsLabel ||
       element.getAttribute('aria-label') ||
       element.getAttribute('title') ||
-      element.textContent ||
       element.getAttribute('name') ||
-      element.getAttribute('placeholder'),
+      element.getAttribute('placeholder') ||
+      text,
   )
 }
 
 function controlType(element: HTMLElement) {
   if (element instanceof HTMLInputElement) return element.type || 'input'
   return element.tagName.toLowerCase()
+}
+
+function linkPath(element: HTMLElement) {
+  if (!(element instanceof HTMLAnchorElement)) return undefined
+  try {
+    const url = new URL(element.href)
+    return url.origin + url.pathname
+  } catch {
+    return undefined
+  }
 }
 
 export function track(eventName: string, data: AnalyticsData = {}) {
@@ -49,7 +60,7 @@ function trackClick(target: HTMLElement) {
   track(eventName, {
     control_type: controlType(target),
     label: labelFor(target),
-    href: target instanceof HTMLAnchorElement ? target.href : undefined,
+    path: linkPath(target),
     role: target.getAttribute('role') || undefined,
   })
 }
@@ -70,23 +81,29 @@ function trackChange(target: HTMLElement) {
     data.value = cleanLabel(target.value)
   }
 
-  track(target.dataset.analyticsEvent || (type === 'checkbox' ? 'filter_change' : 'control_change'), data)
+  const eventName =
+    target.dataset.analyticsEvent || (type === 'checkbox' ? 'filter_change' : 'control_change')
+  track(eventName, data)
 }
 
 export function installInteractionTracking() {
   const onClick = (event: MouseEvent) => {
-    const target = event.target instanceof Element
-      ? event.target.closest<HTMLElement>(
-          '[data-analytics-event],a,button,canvas,[role="button"],tr[tabindex]',
-        )
-      : null
+    const target =
+      event.target instanceof Element
+        ? event.target.closest<HTMLElement>(
+            '[data-analytics-event],a,button,canvas,[role="button"],tr[tabindex]',
+          )
+        : null
     if (target) trackClick(target)
   }
 
   const onChange = (event: Event) => {
-    const target = event.target instanceof HTMLElement
-      ? event.target.closest<HTMLElement>('input,select,textarea,[role="checkbox"],[role="radio"]')
-      : null
+    const target =
+      event.target instanceof HTMLElement
+        ? event.target.closest<HTMLElement>(
+            'input,select,textarea,[role="checkbox"],[role="radio"]',
+          )
+        : null
     if (target) trackChange(target)
   }
 
