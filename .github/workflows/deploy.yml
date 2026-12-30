@@ -107,7 +107,7 @@ jobs:
           JAKKU_USER: ${{ secrets.JAKKU_USER }}
           JAKKU_DEPLOY_DIR: ${{ secrets.JAKKU_DEPLOY_DIR }}
         run: |
-          ssh "$JAKKU_USER@$JAKKU_HOST" 'bash -s' <<EOF
+          ssh "$JAKKU_USER@$JAKKU_HOST" "JAKKU_DEPLOY_DIR='$JAKKU_DEPLOY_DIR' bash -s" <<'EOF'
           set -eu
           if [ ! -d "$JAKKU_DEPLOY_DIR/.git" ]; then
             git clone https://github.com/TennisGazelle/static-viewers.git "$JAKKU_DEPLOY_DIR"
