@@ -6,8 +6,8 @@ services:
     restart: unless-stopped
     ports:
       # HexNets owns the public 80/443 edge. Its Caddyfile should proxy this
-      # hostname to 127.0.0.1:8081 on the host.
-      - "127.0.0.1:8081:80"
+      # hostname through host.docker.internal:8081.
+      - "8081:80"
     volumes:
       - caddy_data:/data
       - caddy_config:/config

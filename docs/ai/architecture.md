@@ -110,6 +110,8 @@ The images and layouts are generated from the composer's MuseScore files by [`sc
 
 On non-`master` push branches, `.github/workflows/deploy.yml` generates the cards before building. If generation changes anything under `public/cards/`, the workflow commits and pushes those images back to the same branch; unchanged card assets do not create a commit.
 
+The `deploy-jakku` job runs after the Pages build on pushes to `master`. It uses organization-level or environment-scoped secrets (`JAKKU_HOST`, `JAKKU_USER`, `JAKKU_SSH_KEY`, `JAKKU_KNOWN_HOSTS`, and `JAKKU_DEPLOY_DIR`) to sync a clean checkout on Jakku, then invokes [`deploy/rebuild-on-jakku.sh`](../../deploy/rebuild-on-jakku.sh). That script rebuilds/restarts the Static Viewers image and verifies the inner HTTP endpoint plus public card URL. The edge Caddy remains host-managed by HexNets; the rebuild script does not alter it.
+
 `npm run build` invokes [`scripts/build_share_pages.mjs`](../../scripts/build_share_pages.mjs) after Vite to create static HTML under each viewer route, including absolute Open Graph and Twitter image URLs. These files load the same SPA and allow GitHub Pages and link-preview crawlers to serve route-specific metadata. The existing 404 fallback remains for other paths. Run `node --test tests/share-cards.test.mjs` after the build to check metadata and image dimensions.
 
 Possible future artwork for blank external cards: Kroutt Bingo could use a bingo grid and dauber; Solve for X could use an equation and puzzle tiles; Piggy Bank could show a pig silhouette and NFC waves; Cookie Jar could use a cookie jar with browser data icons. These are ideas, not existing project artwork.

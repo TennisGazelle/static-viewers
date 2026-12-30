@@ -79,6 +79,45 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
+  deploy-jakku:
+    name: Deploy to Jakku
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    environment:
+      name: jakku
+    steps:
+      - name: Install SSH client
+        run: sudo apt-get update && sudo apt-get install --yes openssh-client
+
+      - name: Configure SSH
+        env:
+          JAKKU_KNOWN_HOSTS: ${{ secrets.JAKKU_KNOWN_HOSTS }}
+          JAKKU_SSH_KEY: ${{ secrets.JAKKU_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$JAKKU_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$JAKKU_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Rebuild and restart Static Viewers
+        env:
+          JAKKU_HOST: ${{ secrets.JAKKU_HOST }}
+          JAKKU_USER: ${{ secrets.JAKKU_USER }}
+          JAKKU_DEPLOY_DIR: ${{ secrets.JAKKU_DEPLOY_DIR }}
+        run: |
+          ssh "$JAKKU_USER@$JAKKU_HOST" "JAKKU_DEPLOY_DIR='$JAKKU_DEPLOY_DIR' bash -s" <<'EOF'
+          set -eu
+          if [ ! -d "$JAKKU_DEPLOY_DIR/.git" ]; then
+            git clone https://github.com/TennisGazelle/static-viewers.git "$JAKKU_DEPLOY_DIR"
+          fi
+          git -C "$JAKKU_DEPLOY_DIR" fetch --prune origin master
+          git -C "$JAKKU_DEPLOY_DIR" checkout --force master
+          git -C "$JAKKU_DEPLOY_DIR" reset --hard origin/master
+          bash "$JAKKU_DEPLOY_DIR/deploy/rebuild-on-jakku.sh"
+          EOF
+
   release:
     runs-on: ubuntu-latest
     needs: deploy
