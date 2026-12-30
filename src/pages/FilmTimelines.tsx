@@ -30,7 +30,13 @@ export default function FilmTimelines() {
         </section>
         <nav className="map-tabs" aria-label="Choose a film map">
           {maps.map((item) => (
-            <button key={item.id} aria-pressed={map === item.id} onClick={() => setMap(item.id)}>
+            <button
+              key={item.id}
+              aria-pressed={map === item.id}
+              data-analytics-event="film_map_select"
+              data-analytics-label={item.id}
+              onClick={() => setMap(item.id)}
+            >
               {item.label}
             </button>
           ))}
