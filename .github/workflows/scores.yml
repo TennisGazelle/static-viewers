@@ -1,0 +1,60 @@
+name: Scores
+
+on:
+  pull_request:
+    paths: &score-paths
+      - .github/workflows/scores.yml
+      - .gitmodules
+      - score-export/**
+      - public/scores/**
+  push:
+    branches:
+      - master
+    paths: *score-paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: score-export/package-lock.json
+
+      - name: Download the engine
+        working-directory: score-export
+        run: npm ci
+
+      - name: Check that the engine and its source submodule match
+        run: |
+          version=$(node -p "require('./score-export/package.json').dependencies.webmscore")
+          released=$(git ls-remote https://github.com/LibreScore/webmscore.git "refs/tags/v$version" | cut -f1)
+          pinned=$(git rev-parse HEAD:score-export/webmscore)
+          echo "npm $version was released from $released; submodule is at $pinned"
+          test "$released" = "$pinned"
+
+      - name: Export every score
+        run: python3 score-export/export.py
+
+      - name: Compare with the committed files
+        run: |
+          git add --intent-to-add public/scores
+          git diff --exit-code --stat -- public/scores
+
+      - name: Upload the regenerated scores
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: regenerated-scores
+          path: public/scores
+          if-no-files-found: ignore

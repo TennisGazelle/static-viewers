@@ -1,25 +1,207 @@
-.spin-ice{padding:2rem;max-width:1500px;margin:auto}.spin-ice header p,.spin-note{opacity:.8}.spin-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:1rem}.spin-stage{position:relative;height:min(75vh,800px);min-height:420px;border:1px solid #35546a;border-radius:12px;overflow:hidden}.spin-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.spin-layout aside{display:flex;flex-direction:column;gap:.75rem}.spin-layout aside label{display:flex;flex-direction:column;gap:.3rem}.spin-layout select,.spin-layout button{font:inherit;padding:.6rem;border-radius:6px}.spin-layout aside p{margin:.2rem 0}.spin-note{font-size:.85rem}@media(max-width:700px){.spin-ice{padding:1rem}.spin-layout{grid-template-columns:1fr}.spin-stage{position:relative;height:55vh;min-height:300px}}
+.spin-ice {
+  padding: 2rem;
+  max-width: 1500px;
+  margin: auto;
+}
+.spin-ice header p,
+.spin-note {
+  opacity: 0.8;
+}
+.spin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 1rem;
+}
+.spin-stage {
+  position: relative;
+  height: min(75vh, 800px);
+  min-height: 420px;
+  border: 1px solid #35546a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.spin-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.spin-layout aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.spin-layout aside label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.spin-layout select,
+.spin-layout button {
+  font: inherit;
+  padding: 0.6rem;
+  border-radius: 6px;
+}
+.spin-layout aside p {
+  margin: 0.2rem 0;
+}
+.spin-note {
+  font-size: 0.85rem;
+}
+@media (max-width: 700px) {
+  .spin-ice {
+    padding: 1rem;
+  }
+  .spin-layout {
+    grid-template-columns: 1fr;
+  }
+  .spin-stage {
+    position: relative;
+    height: 55vh;
+    min-height: 300px;
+  }
+}
 
-.spin-error{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;background:#080e1b;color:#fff;text-align:center}.spin-error button{font:inherit;padding:.6rem;border-radius:6px}
+.spin-error {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: #080e1b;
+  color: #fff;
+  text-align: center;
+}
+.spin-error button {
+  font: inherit;
+  padding: 0.6rem;
+  border-radius: 6px;
+}
 
-.spin-patterns{display:flex;flex-direction:column;gap:.65rem;border-block:1px solid #52677b;padding:1rem 0}.spin-patterns h2{margin:0}.spin-patterns p{font-size:.85rem;line-height:1.4}.spin-controls{display:flex;gap:.5rem}
+.spin-patterns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-block: 1px solid #52677b;
+  padding: 1rem 0;
+}
+.spin-patterns h2 {
+  margin: 0;
+}
+.spin-patterns p {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.spin-controls {
+  display: flex;
+  gap: 0.5rem;
+}
 
-.spin-patterns textarea{width:100%;box-sizing:border-box;font:inherit;padding:.6rem;border-radius:6px;resize:vertical}.spin-patterns code{overflow-wrap:anywhere}
+.spin-patterns textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.6rem;
+  border-radius: 6px;
+  resize: vertical;
+}
+.spin-patterns code {
+  overflow-wrap: anywhere;
+}
 
-.spin-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}.spin-toolbar button{font:inherit;min-width:2.75rem;min-height:2.75rem;padding:.5rem .8rem;border-radius:6px}.spin-toolbar span{font-size:.9rem}
+.spin-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+.spin-toolbar button {
+  font: inherit;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+}
+.spin-toolbar span {
+  font-size: 0.9rem;
+}
 
-.spin-toolbar select{font:inherit;min-height:2.75rem;padding:.4rem;border-radius:6px}
+.spin-toolbar select {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.4rem;
+  border-radius: 6px;
+}
 
-.case-builder{display:flex;flex-direction:column;gap:.65rem}.case-builder h3{margin:0}.case-builder label{display:flex;flex-direction:column;gap:.3rem}
+.case-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.case-builder h3 {
+  margin: 0;
+}
+.case-builder label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
 
 /* Keep the viewer prominent and distribute the supporting controls beneath it. */
-.spin-layout{display:block}
-.spin-details{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem!important;align-items:start;margin-top:1.5rem}
-.spin-details .spin-panel{display:flex;flex-direction:column;gap:.75rem;min-width:0;padding:1rem;border:1px solid #52677b;border-radius:10px}
-.spin-details .spin-panel h2{margin:0}
-.spin-details .spin-patterns{border:1px solid #52677b}
-.spin-note{grid-column:1/-1}
-.spin-toolbar label{display:flex;align-items:center;gap:.4rem}
-.spin-toolbar select{max-width:100%}
-.spin-ice :is(button,select,textarea):focus-visible{outline:3px solid #f7c65a;outline-offset:3px}
-@media(max-width:700px){.spin-toolbar label{flex-wrap:wrap}.spin-toolbar label:has(select[aria-label="Playback speed"]){flex-wrap:nowrap}.spin-details{grid-template-columns:1fr}}
+.spin-layout {
+  display: block;
+}
+.spin-details {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem !important;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+.spin-details .spin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #52677b;
+  border-radius: 10px;
+}
+.spin-details .spin-panel h2 {
+  margin: 0;
+}
+.spin-details .spin-patterns {
+  border: 1px solid #52677b;
+}
+.spin-note {
+  grid-column: 1/-1;
+}
+.spin-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.spin-toolbar select {
+  max-width: 100%;
+}
+.spin-ice :is(button, select, textarea):focus-visible {
+  outline: 3px solid #f7c65a;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .spin-toolbar label {
+    flex-wrap: wrap;
+  }
+  .spin-toolbar label:has(select[aria-label='Playback speed']) {
+    flex-wrap: nowrap;
+  }
+  .spin-details {
+    grid-template-columns: 1fr;
+  }
+}

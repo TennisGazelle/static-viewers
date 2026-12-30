@@ -1,0 +1,13 @@
+{
+  "name": "score-export",
+  "private": true,
+  "type": "module",
+  "description": "Turns MuseScore files into the images and measure data used by the score pages",
+  "scripts": {
+    "export": "python3 export.py"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "webmscore": "1.2.1"
+  }
+}

@@ -10,9 +10,7 @@ export function getInitialTheme(): ThemeMode {
     // A blocked storage API should not prevent the viewers from rendering.
   }
 
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light'
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 export function applyTheme(theme: ThemeMode) {

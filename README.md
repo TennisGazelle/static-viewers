@@ -23,13 +23,14 @@ Project intent is indexed in [`docs/ai/viewer-visions.md`](./docs/ai/viewer-visi
 npm ci
 npm run dev
 npm run lint
+npm run format:check
 npm run build
-node --test tests/film-timelines.test.mjs tests/share-cards.test.mjs
-node --test tests/spin-ice-model.test.mjs
-node --test tests/pinwheel-model.test.mjs
+node --test tests/*.test.mjs
 ```
 
-Run the share-card test after the build: it checks generated files in `dist/`. The spin-ice test imports TypeScript directly and needs a Node version with native type stripping, such as Node 24. The deployment build uses Node 20. The current Pages deployment, fallback, and share metadata are described in [the architecture guide](docs/ai/architecture.md#routing).
+Run the tests after the build: the share-card test checks generated files in `dist/`. Tests importing TypeScript directly need a Node version with native type stripping, such as Node 24. The deployment build uses Node 20. Use `npm run format` to apply the checked JavaScript, TypeScript, CSS and HTML formatting. The card generator is formatted with Black at a 100-character line length. The current Pages deployment, fallback, and share metadata are described in [the architecture guide](docs/ai/architecture.md#routing).
+
+The score pages are generated from MuseScore files; see [`score-export/`](score-export/README.md).
 
 ## Star Wars musical-theme data
 
@@ -58,7 +59,7 @@ Commits represent scenes in screenplay order; merges show where flashbacks retur
 
 ## License
 
-Code and other original content are licensed under CC BY-NC 4.0 — see [LICENSE](./LICENSE). The music (compositions, score images and recordings) under `public/scores/` is **not** covered: all rights reserved — see [public/scores/LICENSE](./public/scores/LICENSE).
+Code and other original content are licensed under CC BY-NC 4.0 — see [LICENSE](./LICENSE). The music (compositions, score images and recordings) under `public/scores/` and `score-export/sources/` is **not** covered: all rights reserved — see [public/scores/LICENSE](./public/scores/LICENSE).
 
 ## Contributing / agents
 

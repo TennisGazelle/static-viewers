@@ -211,14 +211,18 @@ function connectedIds(data: GraphData, focusIds: Set<string>) {
 
 function detailLine(node: GraphNode) {
   if (node.kind === 'work') {
-    return [node.year, node.episode ? 'Episode ' + node.episode : node.mediaType].filter(Boolean).join(' · ')
+    return [node.year, node.episode ? 'Episode ' + node.episode : node.mediaType]
+      .filter(Boolean)
+      .join(' · ')
   }
   if (node.kind === 'subject') return [node.category, node.description].filter(Boolean).join(' · ')
   return [
     node.catalogNumber ? 'Catalogue ' + node.catalogNumber : undefined,
     node.category,
     node.statementTotal != null ? node.statementTotal + ' statements' : undefined,
-  ].filter(Boolean).join(' · ')
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }
 
 function columnsFor(type: NodeType): TableColumn[] {
@@ -227,23 +231,32 @@ function columnsFor(type: NodeType): TableColumn[] {
       { label: 'Released', render: (node) => valueOrDash(node.year) },
       {
         label: 'Scope',
-        render: (node) => valueOrDash(node.episode ? 'Episode ' + node.episode : node.mediaType ?? node.franchiseCode),
+        render: (node) =>
+          valueOrDash(
+            node.episode ? 'Episode ' + node.episode : (node.mediaType ?? node.franchiseCode),
+          ),
       },
       {
         label: 'Theme families',
-        render: (_node, related) => String(related.filter((node) => nodeType(node) === 'leitmotif-family').length),
+        render: (_node, related) =>
+          String(related.filter((node) => nodeType(node) === 'leitmotif-family').length),
       },
       {
         label: 'Statements',
         render: (_node, _related, links) =>
-          valueOrDash(links.reduce((total, link) => total + (link.statementCount ?? 0), 0) || undefined),
+          valueOrDash(
+            links.reduce((total, link) => total + (link.statementCount ?? 0), 0) || undefined,
+          ),
       },
     ]
   }
   if (type === 'subject') {
     return [
       { label: 'Subject type', render: (node) => valueOrDash(node.category) },
-      { label: 'Represented by', render: (_node, related) => valueOrDash(related.map((node) => node.label)) },
+      {
+        label: 'Represented by',
+        render: (_node, related) => valueOrDash(related.map((node) => node.label)),
+      },
       { label: 'Catalogue reading', render: (node) => valueOrDash(node.description) },
       { label: 'Page', render: (node) => valueOrDash(node.sourcePage) },
     ]
@@ -252,14 +265,23 @@ function columnsFor(type: NodeType): TableColumn[] {
     return [
       { label: 'Analysis type', render: (node) => valueOrDash(node.category) },
       { label: 'Progression', render: (node) => valueOrDash(node.progression) },
-      { label: 'Connected material', render: (_node, related) => valueOrDash(related.map((node) => node.label)) },
+      {
+        label: 'Connected material',
+        render: (_node, related) => valueOrDash(related.map((node) => node.label)),
+      },
       { label: 'Page', render: (node) => valueOrDash(node.sourcePage) },
     ]
   }
   if (type === 'cue' || type === 'occurrence') {
     return [
-      { label: 'Time / cue', render: (node) => valueOrDash(node.clearStatementTime ?? node.cueNumber ?? node.cueName) },
-      { label: 'Connected material', render: (_node, related) => valueOrDash(related.map((node) => node.label)) },
+      {
+        label: 'Time / cue',
+        render: (node) => valueOrDash(node.clearStatementTime ?? node.cueNumber ?? node.cueName),
+      },
+      {
+        label: 'Connected material',
+        render: (_node, related) => valueOrDash(related.map((node) => node.label)),
+      },
       { label: 'Detail', render: (node) => valueOrDash(node.notes ?? node.description) },
       { label: 'Page', render: (node) => valueOrDash(node.sourcePage) },
     ]
@@ -270,7 +292,8 @@ function columnsFor(type: NodeType): TableColumn[] {
     { label: 'Statements', render: (node) => valueOrDash(node.statementTotal) },
     {
       label: type === 'leitmotif-component' ? 'Component' : 'Family / detail',
-      render: (node) => valueOrDash(node.componentType ?? node.family ?? node.notes ?? node.description),
+      render: (node) =>
+        valueOrDash(node.componentType ?? node.family ?? node.notes ?? node.description),
     },
     { label: 'Connections', render: (_node, related) => String(related.length) },
     { label: 'Page', render: (node) => valueOrDash(node.sourcePage) },
@@ -309,7 +332,8 @@ function GraphTable({
       .sort((a, b) => {
         const aNumber = Number.parseInt(a.catalogNumber ?? '', 10)
         const bNumber = Number.parseInt(b.catalogNumber ?? '', 10)
-        if (Number.isFinite(aNumber) && Number.isFinite(bNumber) && aNumber !== bNumber) return aNumber - bNumber
+        if (Number.isFinite(aNumber) && Number.isFinite(bNumber) && aNumber !== bNumber)
+          return aNumber - bNumber
         return a.label.localeCompare(b.label)
       }),
   })).filter((group) => group.nodes.length)
@@ -333,24 +357,35 @@ function GraphTable({
                 <thead>
                   <tr>
                     <th>Name</th>
-                    {columns.map((column) => <th key={column.label}>{column.label}</th>)}
+                    {columns.map((column) => (
+                      <th key={column.label}>{column.label}</th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
                   {groupNodes.map((node) => {
                     const links = linksByNode.get(node.id) ?? []
-                    const related = [...new Map(
-                      links
-                        .map((link) => endpointId(link.source) === node.id ? endpointId(link.target) : endpointId(link.source))
-                        .map((id) => nodeById.get(id))
-                        .filter((candidate): candidate is GraphNode => Boolean(candidate))
-                        .map((candidate) => [candidate.id, candidate]),
-                    ).values()]
+                    const related = [
+                      ...new Map(
+                        links
+                          .map((link) =>
+                            endpointId(link.source) === node.id
+                              ? endpointId(link.target)
+                              : endpointId(link.source),
+                          )
+                          .map((id) => nodeById.get(id))
+                          .filter((candidate): candidate is GraphNode => Boolean(candidate))
+                          .map((candidate) => [candidate.id, candidate]),
+                      ).values(),
+                    ]
                     const isActive = focusIds.has(node.id)
                     return (
                       <tr
                         key={node.id}
-                        className={(isActive ? 'is-active ' : '') + (hasFocus && !isActive ? 'is-dimmed' : '')}
+                        className={
+                          (isActive ? 'is-active ' : '') +
+                          (hasFocus && !isActive ? 'is-dimmed' : '')
+                        }
                         onMouseEnter={() => onHover(node.id)}
                         onMouseLeave={() => onHover(null)}
                         onFocus={() => onHover(node.id)}
@@ -362,7 +397,9 @@ function GraphTable({
                           <span className="table-node-mark" style={{ background: config.color }} />
                           {node.label}
                         </th>
-                        {columns.map((column) => <td key={column.label}>{column.render(node, related, links)}</td>)}
+                        {columns.map((column) => (
+                          <td key={column.label}>{column.render(node, related, links)}</td>
+                        ))}
                       </tr>
                     )
                   })}
@@ -423,7 +460,9 @@ function StarWarsGraph() {
       .catch((reason: unknown) => {
         setError(reason instanceof Error ? reason.message : 'Unable to load graph data')
       })
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   useEffect(() => {
@@ -443,7 +482,9 @@ function StarWarsGraph() {
     const ids = new Set(nodes.map((node) => node.id))
     return {
       nodes,
-      links: data.links.filter((link) => ids.has(endpointId(link.source)) && ids.has(endpointId(link.target))),
+      links: data.links.filter(
+        (link) => ids.has(endpointId(link.source)) && ids.has(endpointId(link.target)),
+      ),
     }
   }, [data, enabledTypes])
 
@@ -459,14 +500,17 @@ function StarWarsGraph() {
         node.description,
         node.notes,
         node.usedIn?.join(' '),
-      ].filter(Boolean).join(' ').toLocaleLowerCase().includes(normalized),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLocaleLowerCase()
+        .includes(normalized),
     )
   }, [query, visibleData.nodes])
 
   const searchMatchIds = useMemo(() => new Set(tableNodes.map((node) => node.id)), [tableNodes])
   const neighborIds = useMemo(() => connectedIds(visibleData, focusIds), [visibleData, focusIds])
-  const inspectId = hoveredNodeId
-    ?? (pinnedIds.size === 1 ? [...pinnedIds][0] : null)
+  const inspectId = hoveredNodeId ?? (pinnedIds.size === 1 ? [...pinnedIds][0] : null)
   const inspectNode = inspectId ? data.nodes.find((node) => node.id === inspectId) : undefined
   const { width, height } = size
 
@@ -497,8 +541,10 @@ function StarWarsGraph() {
         'link',
         forceLink<GraphNode, GraphLink>(links)
           .id((node) => node.id)
-          .distance((link) => link.kind === 'component' ? 34 : link.kind === 'used-in-count' ? 105 : 72)
-          .strength((link) => link.kind === 'used-in-count' ? 0.18 : 0.45),
+          .distance((link) =>
+            link.kind === 'component' ? 34 : link.kind === 'used-in-count' ? 105 : 72,
+          )
+          .strength((link) => (link.kind === 'used-in-count' ? 0.18 : 0.45)),
       )
       .force('charge', forceManyBody().strength(-82))
       .force('center', forceCenter(cx, cy))
@@ -510,17 +556,21 @@ function StarWarsGraph() {
           .iterations(2),
       )
 
-    const link = root.append('g')
+    const link = root
+      .append('g')
       .attr('class', 'graph-links')
       .selectAll('line')
       .data(links)
       .join('line')
       .attr('stroke-width', (datum) =>
-        datum.statementCount ? 0.7 + Math.sqrt(datum.statementCount) * 0.38 : 0.8 + datum.confidence,
+        datum.statementCount
+          ? 0.7 + Math.sqrt(datum.statementCount) * 0.38
+          : 0.8 + datum.confidence,
       )
-      .attr('stroke-dasharray', (datum) => datum.confidence < 0.7 ? '5 5' : null)
+      .attr('stroke-dasharray', (datum) => (datum.confidence < 0.7 ? '5 5' : null))
 
-    const node = root.append('g')
+    const node = root
+      .append('g')
       .attr('class', 'graph-nodes')
       .selectAll<SVGGElement, GraphNode>('g')
       .data(nodes, (datum) => datum.id)
@@ -542,19 +592,23 @@ function StarWarsGraph() {
         }
       })
 
-    node.append('circle')
+    node
+      .append('circle')
       .attr('r', (datum) => TYPE_CONFIG[nodeType(datum)].radius)
       .attr('fill', (datum) => TYPE_CONFIG[nodeType(datum)].color)
-      .attr('stroke-width', (datum) => nodeType(datum) === 'work' ? 2.5 : 1.25)
+      .attr('stroke-width', (datum) => (nodeType(datum) === 'work' ? 2.5 : 1.25))
 
-    node.append('text')
+    node
+      .append('text')
       .attr('class', 'graph-label')
       .attr('text-anchor', 'middle')
       .attr('x', 0)
       .attr('y', (datum) => TYPE_CONFIG[nodeType(datum)].radius + 12)
       .text((datum) => shortLabel(datum.label))
 
-    node.append('title').text((datum) => [datum.label, detailLine(datum)].filter(Boolean).join('\n'))
+    node
+      .append('title')
+      .text((datum) => [datum.label, detailLine(datum)].filter(Boolean).join('\n'))
 
     node.call(
       drag<SVGGElement, GraphNode>()
@@ -574,11 +628,12 @@ function StarWarsGraph() {
         }),
     )
 
-    svg.call(
-      zoom<SVGSVGElement, unknown>()
-        .scaleExtent([0.35, 4])
-        .on('zoom', (event) => root.attr('transform', event.transform)),
-    )
+    svg
+      .call(
+        zoom<SVGSVGElement, unknown>()
+          .scaleExtent([0.35, 4])
+          .on('zoom', (event) => root.attr('transform', event.transform)),
+      )
       .on('dblclick.zoom', null)
       .on('click', (event) => {
         if (event.target === svgRef.current) clearPins()
@@ -607,22 +662,28 @@ function StarWarsGraph() {
     const svg = select(svgRef.current)
     const hasQuery = query.trim().length > 0
     const hasFocus = focusIds.size > 0
-    svg.selectAll<SVGGElement, GraphNode>('.graph-node')
+    svg
+      .selectAll<SVGGElement, GraphNode>('.graph-node')
       .classed('is-active', (node) => focusIds.has(node.id))
-      .classed('is-neighbor', (node) => hasFocus && neighborIds.has(node.id) && !focusIds.has(node.id))
       .classed(
-        'is-dimmed',
-        (node) => hasFocus ? !neighborIds.has(node.id) : hasQuery && !searchMatchIds.has(node.id),
+        'is-neighbor',
+        (node) => hasFocus && neighborIds.has(node.id) && !focusIds.has(node.id),
       )
-    svg.selectAll<SVGLineElement, GraphLink>('.graph-links line')
+      .classed('is-dimmed', (node) =>
+        hasFocus ? !neighborIds.has(node.id) : hasQuery && !searchMatchIds.has(node.id),
+      )
+    svg
+      .selectAll<SVGLineElement, GraphLink>('.graph-links line')
       .classed(
         'is-active',
-        (link) => hasFocus &&
+        (link) =>
+          hasFocus &&
           (focusIds.has(endpointId(link.source)) || focusIds.has(endpointId(link.target))),
       )
       .classed(
         'is-dimmed',
-        (link) => hasFocus &&
+        (link) =>
+          hasFocus &&
           !focusIds.has(endpointId(link.source)) &&
           !focusIds.has(endpointId(link.target)),
       )
@@ -654,10 +715,16 @@ function StarWarsGraph() {
           role="img"
           aria-label="Interactive force-directed knowledge graph of Star Wars music"
         />
-        <aside className={'graph-inspector ' + (inspectNode || pinnedIds.size > 1 ? 'is-visible' : '')} aria-live="polite">
+        <aside
+          className={'graph-inspector ' + (inspectNode || pinnedIds.size > 1 ? 'is-visible' : '')}
+          aria-live="polite"
+        >
           {inspectNode ? (
             <>
-              <span className="inspector-type" style={{ color: TYPE_CONFIG[nodeType(inspectNode)].color }}>
+              <span
+                className="inspector-type"
+                style={{ color: TYPE_CONFIG[nodeType(inspectNode)].color }}
+              >
                 {TYPE_CONFIG[nodeType(inspectNode)].label}
               </span>
               <strong>{inspectNode.label}</strong>
@@ -685,9 +752,8 @@ function StarWarsGraph() {
         </Link>
         <h1>Star Wars Musical Themes</h1>
         <p className="viewer-deck">
-          Explore the themes in Frank Lehman&apos;s Complete Catalogue of the Musical
-          Themes of Star Wars (2023 revision), including its names, taxonomy, and
-          analytical uncertainty.
+          Explore the themes in Frank Lehman&apos;s Complete Catalogue of the Musical Themes of Star
+          Wars (2023 revision), including its names, taxonomy, and analytical uncertainty.
         </p>
       </header>
 
@@ -704,21 +770,23 @@ function StarWarsGraph() {
 
         <fieldset className="sidebar-pane graph-filters">
           <legend>Show types</legend>
-          {TYPE_ORDER.filter((type) => data.nodes.some((node) => nodeType(node) === type)).map((type) => {
-            const config = TYPE_CONFIG[type]
-            const enabled = enabledTypes.has(type)
-            return (
-              <label key={type} className={enabled ? 'is-enabled' : ''}>
-                <input
-                  type="checkbox"
-                  checked={enabled}
-                  onChange={() => toggleType(type)}
-                />
-                <span className="filter-swatch" style={{ background: config.color }} aria-hidden="true" />
-                <span>{config.label}</span>
-              </label>
-            )
-          })}
+          {TYPE_ORDER.filter((type) => data.nodes.some((node) => nodeType(node) === type)).map(
+            (type) => {
+              const config = TYPE_CONFIG[type]
+              const enabled = enabledTypes.has(type)
+              return (
+                <label key={type} className={enabled ? 'is-enabled' : ''}>
+                  <input type="checkbox" checked={enabled} onChange={() => toggleType(type)} />
+                  <span
+                    className="filter-swatch"
+                    style={{ background: config.color }}
+                    aria-hidden="true"
+                  />
+                  <span>{config.label}</span>
+                </label>
+              )
+            },
+          )}
         </fieldset>
 
         <div className="sidebar-pane catalogue-block">
@@ -728,8 +796,8 @@ function StarWarsGraph() {
               <h2>All Nodes and their Categories</h2>
             </div>
             <p>
-              {tableNodes.length} of {visibleData.nodes.length} visible. Hover any row to isolate the same
-              node in the graph; click to keep it pinned.
+              {tableNodes.length} of {visibleData.nodes.length} visible. Hover any row to isolate
+              the same node in the graph; click to keep it pinned.
             </p>
           </header>
           <GraphTable

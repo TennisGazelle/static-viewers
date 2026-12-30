@@ -1,3 +1,8 @@
 [submodule ".agents/ai-skills"]
 	path = .agents/ai-skills
 	url = https://github.com/tennisgazelle/ai-skills.git
+[submodule "score-export/webmscore"]
+	path = score-export/webmscore
+	url = https://github.com/LibreScore/webmscore.git
+	shallow = true
+	update = none
