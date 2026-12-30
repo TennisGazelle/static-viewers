@@ -115,11 +115,7 @@ jobs:
           git -C "$JAKKU_DEPLOY_DIR" fetch --prune origin master
           git -C "$JAKKU_DEPLOY_DIR" checkout --force master
           git -C "$JAKKU_DEPLOY_DIR" reset --hard origin/master
-          docker compose -p static-viewers -f "$JAKKU_DEPLOY_DIR/docker-compose.prod.yml" up -d --build
-          curl --fail --silent --show-error --max-time 15 \
-            -H 'Host: fun.tennisgazelle.com' http://127.0.0.1:8081/ >/dev/null
-          curl --fail --silent --show-error --max-time 15 \
-            https://fun.tennisgazelle.com/card.png >/dev/null
+          bash "$JAKKU_DEPLOY_DIR/deploy/rebuild-on-jakku.sh"
           EOF
 
   release:
