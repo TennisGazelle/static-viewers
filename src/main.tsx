@@ -5,7 +5,7 @@ import App from './App.tsx'
 import './index.css'
 import { applyTheme, getInitialTheme } from './theme.ts'
 
-const basename = import.meta.env.PROD ? '/static-viewers' : ''
+const basename = import.meta.env.PROD ? import.meta.env.BASE_URL.replace(/\/$/, '') : ''
 applyTheme(getInitialTheme())
 
 createRoot(document.getElementById('root')!).render(
